@@ -22,19 +22,19 @@ function LoadingFallback() {
 
 function Footer() {
   return (
-    <footer className="relative z-[2] bg-[#070912]/90 text-night/80 paper-grain overflow-hidden">
-      <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-champagne/70 to-transparent" aria-hidden="true" />
-      <BotanicalSprig className="absolute left-6 bottom-0 w-10 h-28 opacity-25 hidden sm:block" />
-      <BotanicalSprig flip className="absolute right-6 bottom-0 w-10 h-28 opacity-25 hidden sm:block" />
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 text-center relative">
-        <RoyalCrest className="mx-auto w-9 h-11 mb-4 opacity-80" />
-        <p className="font-script text-4xl text-champagne mb-3">hết chuyện?</p>
-        <p className="font-display text-lg tracking-wide mb-8 text-night/70">
-          © {new Date().getFullYear()} Mai Yến Vy · Được viết bằng tình yêu cho từng câu chuyện
+    <footer className="relative z-[2] bg-[#070912] text-night/75 overflow-hidden">
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-champagne/50 to-transparent" aria-hidden="true" />
+      <BotanicalSprig className="absolute left-6 bottom-0 w-9 h-24 opacity-15 hidden sm:block" />
+      <BotanicalSprig flip className="absolute right-6 bottom-0 w-9 h-24 opacity-15 hidden sm:block" />
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center relative">
+        <RoyalCrest className="mx-auto w-8 h-10 mb-5 opacity-65" />
+        <p className="font-script text-3xl sm:text-4xl text-champagne/90 mb-3">hết chuyện?</p>
+        <p className="font-display text-base tracking-wide mb-8 text-night/55">
+          © {new Date().getFullYear()} Mai Yến Vy
         </p>
         <OrnamentDivider />
-        <p className="mt-7 text-night/40 text-xs tracking-widest-story uppercase">
-          Midnight Royal · Vintage Storybook
+        <p className="mt-7 text-night/30 text-[10px] tracking-[0.28em] uppercase">
+          Midnight Editorial Manuscript
         </p>
       </div>
     </footer>
@@ -47,8 +47,8 @@ function App() {
   return (
     <div className="relative min-h-screen bg-midnight text-night">
       {/* Ambient night life — above section paint (z-24/25), below nav/modals (z-50) */}
-      <AmbientGardenSpirits count={5} />
-      <AmbientFireflies count={40} />
+      <AmbientGardenSpirits count={4} />
+      <AmbientFireflies count={32} />
 
       <Intro onComplete={() => setIntroComplete(true)} />
       <Navbar />

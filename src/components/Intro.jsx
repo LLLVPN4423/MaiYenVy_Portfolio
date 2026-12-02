@@ -2,10 +2,10 @@ import React, { useState, useEffect, useRef, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { CornerFlourish, SparkleField, FireflyField, MoonGlow } from './decor/Ornaments'
 
-const STORAGE_KEY = 'midnight-intro-seen'
+const STORAGE_KEY = 'midnight-intro-seen-v2'
 const BASE = import.meta.env.BASE_URL
 /** Deployed at public root (NOT under gitignored public/media/) */
-const INTRO_SRC = `${BASE}midnight-royal-intro-desktop.mp4`
+const INTRO_SRC = `${BASE}midnight-royal-intro-desktop.mp4?v=20261203`
 
 const EXPAND_LEAD_S = 2.8
 const IMMERSION_HOLD_MS = 450

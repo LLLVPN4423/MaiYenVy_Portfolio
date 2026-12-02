@@ -4,7 +4,7 @@
 >
 > Detailed audit evidence lives in `docs/project-intelligence/` (14 documents). This file summarizes verified state and tracks change history — it intentionally does not duplicate those docs.
 >
-> **Last verified:** 2026-11-05 · **Last context update:** 2026-11-05 (Deploy intro MP4 — fix github.io hang)
+> **Last verified:** 2026-12-03 · **Last context update:** 2026-12-03 (New intro MP4 + Midnight Editorial elevation + deploy)
 
 ---
 
@@ -49,7 +49,7 @@ graph TD
 |---|---|---|---|
 | Hero section | COMPLETE | Soft princess midnight: starfield/moon/castle, soft parchment opening page, soft-frame portrait; anims gated on intro completion | 2026-11-05 |
 | Navbar + anchor nav | COMPLETE | Midnight navy, crest wordmark, scroll-spy, champagne/blush hairlines | 2026-11-05 |
-| About / bio / skills | COMPLETE | Soft StorybookPage bio, rounded RoyalPanel skills, night contact card | 2026-11-05 |
+| About / bio / skills | COMPLETE | No portrait; full-width StorybookPage + quote; row of contact / soft / technical panels | 2026-12-03 |
 | Experience timeline | COMPLETE | Soft gold spine + glowing round medallions, parchment RoyalPanel cards | 2026-11-05 |
 | Portfolio filtering | COMPLETE | Soft pill filters; "Tất cả" still caps 2/category (TD-05) | 2026-11-05 |
 | Portfolio pagination | COMPLETE | Soft royal controls | 2026-11-05 |
@@ -71,13 +71,13 @@ graph TD
 - **Git branch:** `main` (only branch; tracks `origin/main`)
 - **HEAD commit:** see latest CHANGE entry (site redesign + ambient night life)
 - **Working tree:** expect clean after CHANGE-018 push
-- **Latest completed phase:** Deploy intro MP4 to Pages (CHANGE-019)
-- **Implementation state:** Midnight Royal Vintage Storybook — dreamy palace-garden night, ambient fireflies/spirits, royal frames, beanstalk experience, cinematic intro with deployable root MP4
+- **Latest completed phase:** New intro video + Midnight Editorial Manuscript elevation + deploy (CHANGE-021)
+- **Implementation state:** Elevated Midnight Royal storybook — brand-first Hero, About without portrait, quieter nav/contact, refined filters/buttons, new intro MP4, ambient fireflies/spirits
 - **Known bugs:** portfolio video modal 404 in production (TD-02); mock items badged "Minh họa" (TD-10)
 - **Outstanding issues:** see Section H (TD-01…TD-17; TD-08/09/11 resolved; TD-16 resolved via CHANGE-019)
 - **Blockers:** TD-02 for portfolio videos
-- **Last successful validation:** confirmed live URL `/media/...mp4` was 404; root MP4 staged for deploy; Intro load-timeout + error path hardened
-- **Next recommended task:** after Actions deploy, hard-refresh Pages and clear `sessionStorage['midnight-intro-seen']` to verify intro plays
+- **Last successful validation:** `npm run build` PASS (vite 5.4.21, 1835 modules, ~3m22s)
+- **Next recommended task:** hard-refresh Pages after Actions; verify new intro (session key `midnight-intro-seen-v2`)
 
 ## E. TECHNICAL CONVENTIONS
 
@@ -291,6 +291,28 @@ Active issues (mirrors `docs/project-intelligence/TECHNICAL_DEBT.md`; remove onl
 - **Reason:** Owner screenshot showed solid gold→pink gradient before playback; reported long hang after video.
 - **Validation:** code inspection.
 - **Remaining issues:** post-end freeze could still occur via timer cleanup bug (fixed in CHANGE-011).
+
+### CHANGE-021 — 2026-12-03
+- **Agent/IDE:** Cursor (Composer)
+- **Task:** Replace intro MP4 + elevate portfolio to Midnight Editorial Manuscript + deploy
+- **Type:** Content / Visual Refinement / Deploy
+- **Status:** COMPLETED — committing & pushing to origin/main
+- **Direction:** Keep distinctive midnight-royal storybook identity; elevate typography, spacing, hierarchy; reduce ornamental noise / backdrop-blur / pill chrome — not a generic SaaS rebuild.
+- **Files modified:** `public/midnight-royal-intro-desktop.mp4` (owner Gemini render ~5.7 MB), `Intro.jsx` (src cache-bust `?v=20261203`; session key `midnight-intro-seen-v2`), `Hero.jsx` (brand-first name scale; warm portrait tone overlay; quieter CTAs), `Navbar.jsx` (solid scrolled bar, no blur), `About.jsx` (portrait removed + rearrange from CHANGE-020), `Contact.jsx` (letter list channels, not 3 equal cards), `Portfolio.jsx` (quieter filters), `Ornaments.jsx` (section heading spacing; RoyalButton gallery radius), `App.jsx` (footer/ambient counts), `index.css` (focus-visible; quieter glass), `PROJECT_CONTEXT.md`
+- **Preserved:** all content, anchors, portfolio media architecture, beanstalk experience, intro state machine, ambient spirits/fireflies
+- **Reason:** Owner supplied new intro video and requested premium elevation then deploy.
+- **Validation:** `npm run build` PASS (~3m22s). No automated tests/lint.
+- **Remaining issues:** TD-02, TD-10.
+
+### CHANGE-020 — 2026-12-03
+- **Agent/IDE:** Cursor (Composer)
+- **Task:** Remove About portrait photo + rearrange section; provide intro video prompt
+- **Type:** Content / Layout
+- **Status:** SUPERSEDED by CHANGE-021 deploy
+- **Files modified:** `src/components/About.jsx` (removed About portrait; full-width story + skills row), `PROJECT_CONTEXT.md`
+- **Reason:** Owner screenshot — ID-style blue portrait clashed with midnight theme.
+- **Validation:** folded into CHANGE-021 build.
+- **Remaining issues:** see CHANGE-021.
 
 ### CHANGE-019 — 2026-11-05
 - **Agent/IDE:** Cursor (Composer)

@@ -67,7 +67,7 @@ const Experience = () => {
   ]
 
   return (
-    <section id="experience" className="relative py-24 bg-midnight overflow-hidden">
+    <section id="experience" className="relative py-28 sm:py-32 bg-midnight overflow-hidden">
       <NightBackdrop castle glass />
 
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -37,7 +37,7 @@ export const SectionHeading = ({ eyebrow, title, subtitle, align = 'center', cla
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.7, ease: 'easeOut' }}
-      className={`${align === 'center' ? 'text-center' : 'text-left'} mb-14 ${className}`}
+      className={`${align === 'center' ? 'text-center' : 'text-left'} ${className}`}
     >
       {eyebrow && (
         <p className={`font-script text-2xl sm:text-3xl mb-1 ${dark ? 'text-rose/80' : 'text-pink/80'}`}>
@@ -57,10 +57,10 @@ export const SectionHeading = ({ eyebrow, title, subtitle, align = 'center', cla
   )
 }
 
-// Royal section heading — adds a small crown/crest above the eyebrow
+// Royal section heading — quiet crest, generous chapter spacing
 export const RoyalSectionHeading = (props) => (
-  <div>
-    <RoyalCrest className="mx-auto mb-4 w-10 h-10 opacity-90" />
+  <div className="mb-14 sm:mb-16">
+    <RoyalCrest className="mx-auto mb-5 w-8 h-9 opacity-70" />
     <SectionHeading {...props} />
   </div>
 )
@@ -683,14 +683,14 @@ export const NightBackdrop = ({
 // variant: 'gold' (champagne gradient), 'parchment' (ivory paper), 'night' (navy + gold edge)
 export const RoyalButton = ({ children, className = '', variant = 'gold', href, ...props }) => {
   const styles = {
-    gold: 'bg-gradient-to-br from-champagne via-gold to-pink/80 text-[#3A2A1E] border-champagne/60 shadow-glow hover:shadow-[0_12px_38px_rgba(232,212,168,0.35)] hover:-translate-y-0.5',
-    parchment: 'parchment paper-grain text-ink border-champagne/50 shadow-princess hover:border-pink/45 hover:-translate-y-0.5',
-    night: 'bg-royal/70 text-champagne border-champagne/35 shadow-princess hover:border-pink/40 hover:text-ivory hover:-translate-y-0.5',
+    gold: 'bg-gradient-to-br from-champagne via-gold to-gold-dark text-[#3A2A1E] border-champagne/55 shadow-[0_10px_28px_rgba(0,0,0,0.28)] hover:brightness-105 hover:-translate-y-0.5',
+    parchment: 'parchment paper-grain text-ink border-champagne/45 hover:border-champagne/70 hover:-translate-y-0.5',
+    night: 'bg-royal/80 text-champagne border-champagne/30 hover:border-champagne/55 hover:text-ivory hover:-translate-y-0.5',
   }
-  const cls = `group relative inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-full border text-[13px] tracking-widest-story uppercase font-medium transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-none ${styles[variant]} ${className}`
+  const cls = `group relative inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-royal border text-[12px] tracking-[0.22em] uppercase font-medium transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne/50 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:translate-y-0 ${styles[variant]} ${className}`
   const inner = (
     <>
-      <span className="absolute inset-[3px] rounded-full border border-current opacity-[0.15] pointer-events-none" aria-hidden="true" />
+      <span className="absolute inset-[3px] rounded-[0.2rem] border border-current opacity-[0.12] pointer-events-none" aria-hidden="true" />
       {children}
     </>
   )

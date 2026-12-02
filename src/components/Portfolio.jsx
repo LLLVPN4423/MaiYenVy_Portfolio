@@ -291,29 +291,27 @@ const Portfolio = () => {
   }
 
   return (
-    <section id="portfolio" className="relative py-24 bg-midnight overflow-hidden">
+    <section id="portfolio" className="relative py-28 sm:py-32 bg-midnight overflow-hidden">
       <NightBackdrop castle glass />
-      <BotanicalSprig className="absolute left-4 top-32 w-9 h-36 opacity-20 hidden lg:block" />
-      <BotanicalSprig flip className="absolute right-4 top-32 w-9 h-36 opacity-20 hidden lg:block" />
+      <BotanicalSprig className="absolute left-4 top-32 w-9 h-36 opacity-12 hidden lg:block" />
+      <BotanicalSprig flip className="absolute right-4 top-32 w-9 h-36 opacity-12 hidden lg:block" />
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <RoyalSectionHeading
           eyebrow="chương ba"
           title="Những trang đã viết"
-          subtitle="Bộ sưu tập trong cuốn storybook hoàng gia — từng khung hình là một chương nhỏ"
+          subtitle="Từng khung hình là một chương nhỏ"
         />
 
-        {/* Chapter ribbon filters */}
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="relative mx-auto mb-14 max-w-4xl"
+          className="relative mx-auto mb-12 max-w-4xl"
           role="group"
           aria-label="Lọc dự án theo danh mục"
         >
-          <div className="absolute inset-x-8 top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-champagne/35 to-transparent hidden sm:block" aria-hidden="true" />
-          <div className="relative flex flex-wrap justify-center gap-2.5">
+          <div className="relative flex flex-wrap justify-center gap-2">
             {categories.map((category) => {
               const Icon = category.icon
               const isActive = activeFilter === category.id
@@ -321,16 +319,16 @@ const Portfolio = () => {
                 <motion.button
                   key={category.id}
                   onClick={() => handleFilterChange(category.id)}
-                  whileHover={reduceMotion ? {} : { y: -2 }}
-                  whileTap={reduceMotion ? {} : { scale: 0.97 }}
+                  whileHover={reduceMotion ? {} : { y: -1 }}
+                  whileTap={reduceMotion ? {} : { scale: 0.98 }}
                   aria-pressed={isActive}
-                  className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-[11px] tracking-widest-story uppercase font-medium transition-all duration-300 border ${
+                  className={`flex items-center gap-2 px-4 py-2 rounded-royal text-[11px] tracking-[0.18em] uppercase font-medium transition-all duration-300 border focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne/50 ${
                     isActive
-                      ? 'parchment paper-grain text-ink border-champagne/70 shadow-glow -translate-y-0.5'
-                      : 'bg-navy/80 text-champagne/70 border-champagne/25 hover:border-champagne/55 hover:text-champagne hover:-translate-y-0.5 backdrop-blur-sm'
+                      ? 'parchment paper-grain text-ink border-champagne/65'
+                      : 'bg-navy/70 text-champagne/60 border-champagne/20 hover:border-champagne/45 hover:text-champagne'
                   }`}
                 >
-                  {Icon && <Icon size={15} strokeWidth={1.5} />}
+                  {Icon && <Icon size={14} strokeWidth={1.5} />}
                   <span>{category.name}</span>
                 </motion.button>
               )
