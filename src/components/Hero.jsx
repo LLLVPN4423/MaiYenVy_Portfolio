@@ -36,8 +36,8 @@ const Hero = ({ introComplete = true }) => {
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
             className="mx-auto w-full max-w-[20rem]"
           >
-            <AntiquePhotoFrame className="shadow-royal-lg">
-              <div className="relative aspect-[3/4] overflow-hidden rounded-[0.15rem]">
+            <AntiquePhotoFrame className="shadow-princess-lg">
+              <div className="relative aspect-[3/4] overflow-hidden rounded-[0.85rem]">
                 <img
                   src={PORTRAIT_SRC}
                   alt="Chân dung Mai Yến Vy"

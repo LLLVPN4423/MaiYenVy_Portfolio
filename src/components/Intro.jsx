@@ -217,8 +217,8 @@ const Intro = ({ onComplete }) => {
               <div
                 className={`relative ${immersive ? '' : 'soft-frame shadow-princess-lg'}`}
                 style={{
-                  padding: immersive ? 0 : 6,
-                  borderRadius: immersive ? 0 : 5,
+                  padding: immersive ? 0 : 8,
+                  borderRadius: immersive ? 0 : 20,
                   transition: 'padding 1.8s cubic-bezier(0.22,1,0.36,1), border-radius 1.8s cubic-bezier(0.22,1,0.36,1)',
                 }}
               >
@@ -229,18 +229,18 @@ const Intro = ({ onComplete }) => {
                   animate={{ opacity: immersive ? 0 : 1 }}
                   transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <div className="absolute inset-[2px] rounded-[0.25rem] border border-champagne/40" />
-                  <div className="absolute inset-[4px] rounded-[0.2rem] border border-gold-dark/35" />
-                  <CornerFlourish className="absolute -top-2 -left-2 w-9 h-9 sm:w-10 sm:h-10 opacity-90" tone="#E8D4A8" />
-                  <CornerFlourish className="absolute -top-2 -right-2 w-9 h-9 sm:w-10 sm:h-10 -scale-x-100 opacity-90" tone="#E8D4A8" />
-                  <CornerFlourish className="absolute -bottom-2 -left-2 w-9 h-9 sm:w-10 sm:h-10 -scale-y-100 opacity-90" tone="#E8D4A8" />
-                  <CornerFlourish className="absolute -bottom-2 -right-2 w-9 h-9 sm:w-10 sm:h-10 -scale-100 opacity-90" tone="#E8D4A8" />
+                  <div className="absolute inset-[3px] rounded-[17px] border border-champagne/40" />
+                  <div className="absolute inset-[7px] rounded-[14px] border border-pink/25" />
+                  <CornerFlourish className="absolute -top-2.5 -left-2.5 w-11 h-11 sm:w-12 sm:h-12 opacity-95" tone="#E8D4A8" />
+                  <CornerFlourish className="absolute -top-2.5 -right-2.5 w-11 h-11 sm:w-12 sm:h-12 -scale-x-100 opacity-95" tone="#E8D4A8" />
+                  <CornerFlourish className="absolute -bottom-2.5 -left-2.5 w-11 h-11 sm:w-12 sm:h-12 -scale-y-100 opacity-95" tone="#E8D4A8" />
+                  <CornerFlourish className="absolute -bottom-2.5 -right-2.5 w-11 h-11 sm:w-12 sm:h-12 -scale-100 opacity-95" tone="#E8D4A8" />
                 </motion.div>
 
                 <div
                   className="relative aspect-video w-full overflow-hidden bg-[#0B0A14]"
                   style={{
-                    borderRadius: immersive ? 0 : 3,
+                    borderRadius: immersive ? 0 : 14,
                     transition: 'border-radius 1.8s cubic-bezier(0.22,1,0.36,1)',
                   }}
                 >

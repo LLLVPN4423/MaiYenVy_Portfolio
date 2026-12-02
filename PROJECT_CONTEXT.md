@@ -4,7 +4,7 @@
 >
 > Detailed audit evidence lives in `docs/project-intelligence/` (14 documents). This file summarizes verified state and tracks change history — it intentionally does not duplicate those docs.
 >
-> **Last verified:** 2026-12-03 · **Last context update:** 2026-12-03 (New intro MP4 + Midnight Editorial elevation + deploy)
+> **Last verified:** 2026-12-03 · **Last context update:** 2026-12-03 (Soft princess frames + richer ornaments)
 
 ---
 
@@ -291,6 +291,16 @@ Active issues (mirrors `docs/project-intelligence/TECHNICAL_DEBT.md`; remove onl
 - **Reason:** Owner screenshot showed solid gold→pink gradient before playback; reported long hang after video.
 - **Validation:** code inspection.
 - **Remaining issues:** post-end freeze could still occur via timer cleanup bug (fixed in CHANGE-011).
+
+### CHANGE-022 — 2026-12-03
+- **Agent/IDE:** Cursor (Composer)
+- **Task:** Soften square frames + richer princess ornamentation
+- **Type:** Visual Refinement
+- **Status:** COMPLETED — committing & pushing to origin/main
+- **Files modified:** `tailwind.config.js` (softer radii; blush shadows), `src/index.css` (blush parchment; pearl-pink gilt frames; princess-sheen), `Ornaments.jsx` (rose-bud CornerFlourish; FrameCorners; StorybookPage/Letter/Panel/Photo double soft rails + sheen; CardOrnament heart-rose; soft pill buttons), `Portfolio.jsx` / `Hero.jsx` / `Intro.jsx` (rounded plates + larger flourishes), `PROJECT_CONTEXT.md`
+- **Reason:** Owner: frames too square / components too plain — want softer princess quality.
+- **Validation:** style pass; deploy follows. No full build this pass.
+- **Remaining issues:** TD-02, TD-10.
 
 ### CHANGE-021 — 2026-12-03
 - **Agent/IDE:** Cursor (Composer)

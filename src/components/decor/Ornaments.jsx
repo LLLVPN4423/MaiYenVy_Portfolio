@@ -13,17 +13,26 @@ const CHAMPAGNE = '#E8D4A8'
 
 /* ===================== DIVIDERS & HEADINGS ===================== */
 
-// Elegant horizontal divider: line — diamond — line
+// Elegant horizontal divider: line — rose medallion — line
 export const OrnamentDivider = ({ className = '', tone = 'gold' }) => {
   const line = tone === 'ivory' ? 'rgba(237,234,242,0.6)' : tone === 'dark' ? GOLD_DEEP : GOLD
+  const blush = '#E0A8BA'
   return (
     <div className={`flex items-center justify-center gap-3 ${className}`} aria-hidden="true">
-      <span className="h-px w-16 sm:w-24" style={{ backgroundColor: line, opacity: 0.6 }} />
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-        <circle cx="9" cy="9" r="6.5" stroke={line} strokeWidth="1" opacity="0.9" />
-        <circle cx="9" cy="9" r="1.8" fill={line} opacity="0.9" />
+      <span
+        className="h-px w-14 sm:w-24"
+        style={{ background: `linear-gradient(to right, transparent, ${line})`, opacity: 0.75 }}
+      />
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+        <circle cx="11" cy="11" r="8" stroke={line} strokeWidth="1" opacity="0.55" />
+        <circle cx="11" cy="11" r="5.2" stroke={blush} strokeWidth="1" opacity="0.7" />
+        <circle cx="11" cy="11" r="2" fill={line} opacity="0.9" />
+        <circle cx="11" cy="11" r="0.8" fill="#FFF8E8" opacity="0.95" />
       </svg>
-      <span className="h-px w-16 sm:w-24" style={{ backgroundColor: line, opacity: 0.6 }} />
+      <span
+        className="h-px w-14 sm:w-24"
+        style={{ background: `linear-gradient(to left, transparent, ${line})`, opacity: 0.75 }}
+      />
     </div>
   )
 }
@@ -67,18 +76,19 @@ export const RoyalSectionHeading = (props) => (
 
 /* ===================== ORNAMENTS ===================== */
 
-// Rococo corner flourish — scrolling vine with leaf tips and a rose bud
+// Soft princess corner flourish — vine + rose bud (original ornamental, not a character)
 export const CornerFlourish = ({ className = '', tone = GOLD }) => (
-  <svg viewBox="0 0 64 64" fill="none" className={`pointer-events-none ${className}`} aria-hidden="true">
+  <svg viewBox="0 0 72 72" fill="none" className={`pointer-events-none ${className}`} aria-hidden="true">
     <path
-      d="M6 58 C6 32 10 14 26 9 C36 6 46 11 46 19 C46 24 41 26 37 22 C32 17 24 21 24 30 C24 43 33 50 48 50 C55 50 58 55 58 58"
-      stroke={tone} strokeWidth="1.1" strokeLinecap="round"
+      d="M8 64 C8 36 12 16 30 10 C42 6 52 12 52 22 C52 28 46 30 42 26 C36 20 28 24 28 34 C28 48 38 56 54 56 C62 56 66 62 66 66"
+      stroke={tone} strokeWidth="1.25" strokeLinecap="round"
     />
-    <path d="M13 58 C13 38 17 24 27 19" stroke={tone} strokeWidth="0.7" strokeLinecap="round" opacity="0.55" />
-    <path d="M26 9 C22 4 26 1 30 4 C28 8 26 9 26 9Z" fill={tone} opacity="0.75" />
-    <path d="M17 21 C12 18 11 22 14 25 C17 24 18 22 17 21Z" fill={tone} opacity="0.6" />
-    <circle cx="27" cy="15" r="2.6" fill={tone} opacity="0.85" />
-    <circle cx="27" cy="15" r="1" fill="#F5EBDD" opacity="0.9" />
+    <path d="M16 64 C16 42 20 28 32 22" stroke={tone} strokeWidth="0.8" strokeLinecap="round" opacity="0.5" />
+    <path d="M30 10 C26 4 30 1 35 4 C32 9 30 10 30 10Z" fill="#E0A8BA" opacity="0.85" />
+    <path d="M20 24 C14 20 13 25 17 28 C21 27 22 25 20 24Z" fill={tone} opacity="0.65" />
+    <circle cx="32" cy="16" r="3.2" fill={tone} opacity="0.9" />
+    <circle cx="32" cy="16" r="1.3" fill="#FFF8E8" opacity="0.95" />
+    <circle cx="48" cy="20" r="1.4" fill="#E0A8BA" opacity="0.7" />
   </svg>
 )
 
@@ -134,124 +144,120 @@ export const CastleSilhouette = ({ className = '', tone = '#10182B', opacity = 0
   </svg>
 )
 
-/* ===================== PAPER / ROYAL FRAME MATERIALS ===================== */
+/* ===================== PAPER / PRINCESS FRAME MATERIALS ===================== */
 /*
- * Visual language (researched): nested gilt frame + inner mat (gallery CSS),
- * vintage rectangular gold picture frames, double/triple engraved rails.
- * Corners stay nearly square (royal/regency) — not pill-soft.
+ * Soft princess storybook: rounded gilt + blush, rose-bud corners, pearl sheen.
  */
 
-// AntiqueParchment — royal paper surface
+// AntiqueParchment — soft princess paper
 export const AntiqueParchment = ({ children, className = '' }) => (
-  <div className={`parchment paper-grain paper-edge rounded-royal ${className}`}>
+  <div className={`parchment paper-grain paper-edge rounded-softer ${className}`}>
     {children}
   </div>
 )
 
-// RoyalManuscript — parchment in a slim gilt rail with corner flourishes
+const FrameCorners = ({ tone = GOLD, size = 'w-11 h-11' }) => (
+  <>
+    <CornerFlourish className={`absolute -top-2 -left-2 ${size} opacity-90`} tone={tone} />
+    <CornerFlourish className={`absolute -top-2 -right-2 ${size} -scale-x-100 opacity-90`} tone={tone} />
+    <CornerFlourish className={`absolute -bottom-2 -left-2 ${size} -scale-y-100 opacity-90`} tone={tone} />
+    <CornerFlourish className={`absolute -bottom-2 -right-2 ${size} -scale-100 opacity-90`} tone={tone} />
+  </>
+)
+
+// RoyalManuscript — soft gilt rail + flourishes
 export const RoyalManuscript = ({ children, className = '' }) => (
-  <div className={`relative parchment paper-grain rounded-royal border border-champagne/50 shadow-royal ${className}`}>
-    <div className="absolute inset-[3px] border border-gold-dark/35 rounded-[0.2rem] pointer-events-none royal-rail" aria-hidden="true" />
-    <CornerFlourish className="absolute -top-1.5 -left-1.5 w-8 h-8 opacity-85" tone={CHAMPAGNE} />
-    <CornerFlourish className="absolute -top-1.5 -right-1.5 w-8 h-8 -scale-x-100 opacity-85" tone={CHAMPAGNE} />
-    <CornerFlourish className="absolute -bottom-1.5 -left-1.5 w-8 h-8 -scale-y-100 opacity-85" tone={CHAMPAGNE} />
-    <CornerFlourish className="absolute -bottom-1.5 -right-1.5 w-8 h-8 -scale-100 opacity-85" tone={CHAMPAGNE} />
+  <div className={`relative parchment paper-grain rounded-softer border border-champagne/45 shadow-princess ${className}`}>
+    <div className="absolute inset-[4px] border border-pink/25 rounded-[1rem] pointer-events-none royal-rail" aria-hidden="true" />
+    <FrameCorners tone={CHAMPAGNE} />
+    <div className="absolute inset-0 rounded-softer princess-sheen opacity-70" aria-hidden="true" />
     <div className="relative">{children}</div>
   </div>
 )
 
-// StorybookPage — manuscript page in a slim royal frame
+// StorybookPage — soft princess manuscript leaf
 export const StorybookPage = ({ children, className = '' }) => (
-  <div className={`relative parchment paper-grain paper-edge rounded-royal border border-champagne/50 shadow-royal-lg ${className}`}>
-    <div className="absolute inset-[3px] border border-gold-dark/30 rounded-[0.2rem] pointer-events-none" aria-hidden="true" />
-    <CornerFlourish className="absolute -top-1.5 -left-1.5 w-8 h-8 opacity-85" tone={GOLD} />
-    <CornerFlourish className="absolute -top-1.5 -right-1.5 w-8 h-8 -scale-x-100 opacity-85" tone={GOLD} />
-    <CornerFlourish className="absolute -bottom-1.5 -left-1.5 w-8 h-8 -scale-y-100 opacity-85" tone={GOLD} />
-    <CornerFlourish className="absolute -bottom-1.5 -right-1.5 w-8 h-8 -scale-100 opacity-85" tone={GOLD} />
-    <div className="absolute top-0 inset-x-8 h-px bg-gradient-to-r from-transparent via-champagne/40 to-transparent" aria-hidden="true" />
+  <div className={`relative parchment paper-grain paper-edge rounded-softer border border-champagne/45 shadow-princess-lg ${className}`}>
+    <div className="absolute inset-[4px] border border-pink/20 rounded-[1rem] pointer-events-none" aria-hidden="true" />
+    <div className="absolute inset-[8px] border border-champagne/20 rounded-[0.85rem] pointer-events-none" aria-hidden="true" />
+    <FrameCorners tone={GOLD} size="w-12 h-12" />
+    <div className="absolute inset-0 rounded-softer princess-sheen" aria-hidden="true" />
+    <div className="absolute top-3 inset-x-10 h-px bg-gradient-to-r from-transparent via-pink/50 to-transparent" aria-hidden="true" />
+    <div className="absolute bottom-3 inset-x-10 h-px bg-gradient-to-r from-transparent via-champagne/40 to-transparent" aria-hidden="true" />
     <div className="relative">{children}</div>
   </div>
 )
 
-// RoyalLetter — invitation panel with slim gilt rails
+// RoyalLetter — soft invitation panel
 export const RoyalLetter = ({ children, className = '' }) => (
-  <div className={`relative parchment paper-grain paper-edge rounded-royal border border-champagne/50 shadow-royal ${className}`}>
-    <div className="absolute inset-[3px] border border-gold-dark/30 rounded-[0.2rem] pointer-events-none" aria-hidden="true" />
-    <CornerFlourish className="absolute -top-1.5 -left-1.5 w-8 h-8 opacity-85" tone={CHAMPAGNE} />
-    <CornerFlourish className="absolute -top-1.5 -right-1.5 w-8 h-8 -scale-x-100 opacity-85" tone={CHAMPAGNE} />
-    <CornerFlourish className="absolute -bottom-1.5 -left-1.5 w-8 h-8 -scale-y-100 opacity-85" tone={CHAMPAGNE} />
-    <CornerFlourish className="absolute -bottom-1.5 -right-1.5 w-8 h-8 -scale-100 opacity-85" tone={CHAMPAGNE} />
+  <div className={`relative parchment paper-grain paper-edge rounded-softer border border-champagne/45 shadow-princess-lg ${className}`}>
+    <div className="absolute inset-[4px] border border-pink/20 rounded-[1rem] pointer-events-none" aria-hidden="true" />
+    <FrameCorners tone={CHAMPAGNE} size="w-12 h-12" />
+    <div className="absolute inset-0 rounded-softer princess-sheen opacity-80" aria-hidden="true" />
     <div className="relative">{children}</div>
   </div>
 )
 
-// IllustratedPaperFrame — slim gallery frame + ivory mat
+// IllustratedPaperFrame — soft gallery plate
 export const IllustratedPaperFrame = ({ children, className = '' }) => (
-  <div className={`relative royal-frame p-1 sm:p-1.5 shadow-royal ${className}`}>
-    <div className="absolute inset-[2px] border border-champagne/35 rounded-[0.22rem] pointer-events-none" aria-hidden="true" />
-    <CornerFlourish className="absolute -top-1.5 -left-1.5 w-7 h-7 opacity-85" tone={CHAMPAGNE} />
-    <CornerFlourish className="absolute -top-1.5 -right-1.5 w-7 h-7 -scale-x-100 opacity-85" tone={CHAMPAGNE} />
-    <CornerFlourish className="absolute -bottom-1.5 -left-1.5 w-7 h-7 -scale-y-100 opacity-85" tone={CHAMPAGNE} />
-    <CornerFlourish className="absolute -bottom-1.5 -right-1.5 w-7 h-7 -scale-100 opacity-85" tone={CHAMPAGNE} />
-    <div className="relative rounded-[0.15rem] border border-[#2A1F16]/30 bg-[#F8F1E3] p-0.5 overflow-hidden">{children}</div>
+  <div className={`relative royal-frame p-1.5 sm:p-2 shadow-princess ${className}`}>
+    <div className="absolute inset-[3px] border border-champagne/40 rounded-[1.05rem] pointer-events-none" aria-hidden="true" />
+    <FrameCorners tone={CHAMPAGNE} size="w-10 h-10" />
+    <div className="relative rounded-[1rem] border border-[#2A1F16]/20 bg-[#F8F1E3] p-1 overflow-hidden">{children}</div>
   </div>
 )
 
-// AntiquePhotoFrame — slim ornate gilt portrait frame
+// AntiquePhotoFrame — soft ornate portrait frame
 export const AntiquePhotoFrame = ({ children, className = '' }) => (
-  <div className={`relative p-1 sm:p-1.5 royal-frame shadow-royal-lg ${className}`}>
-    <div className="absolute inset-[2px] rounded-[0.22rem] border border-champagne/40 pointer-events-none" aria-hidden="true" />
-    <CornerFlourish className="absolute -top-1.5 -left-1.5 w-8 h-8 opacity-90" tone={CHAMPAGNE} />
-    <CornerFlourish className="absolute -top-1.5 -right-1.5 w-8 h-8 -scale-x-100 opacity-90" tone={CHAMPAGNE} />
-    <CornerFlourish className="absolute -bottom-1.5 -left-1.5 w-8 h-8 -scale-y-100 opacity-90" tone={CHAMPAGNE} />
-    <CornerFlourish className="absolute -bottom-1.5 -right-1.5 w-8 h-8 -scale-100 opacity-90" tone={CHAMPAGNE} />
-    <div className="relative rounded-[0.15rem] border border-[#2A1F16]/50 bg-[#F5EBDD] p-0.5 overflow-hidden">{children}</div>
+  <div className={`relative p-1.5 sm:p-2 royal-frame shadow-princess-lg ${className}`}>
+    <div className="absolute inset-[3px] rounded-[1.05rem] border border-champagne/45 pointer-events-none" aria-hidden="true" />
+    <div className="absolute inset-[7px] rounded-[0.9rem] border border-pink/25 pointer-events-none" aria-hidden="true" />
+    <FrameCorners tone={CHAMPAGNE} size="w-12 h-12" />
+    <div className="relative rounded-[0.95rem] border border-[#2A1F16]/35 bg-[#F5EBDD] p-1 overflow-hidden">{children}</div>
   </div>
 )
 
-// Double-rule royal frame — transparent center
+// Double-rule soft frame — transparent center
 export const StorybookFrame = ({ children, className = '', innerClassName = '', surface = 'night' }) => (
   <div className={`relative ${className}`}>
     <div
-      className={`absolute inset-0 border rounded-royal ${surface === 'night' ? 'border-champagne/40' : 'border-champagne/50'}`}
+      className={`absolute inset-0 border rounded-softer ${surface === 'night' ? 'border-champagne/35' : 'border-champagne/45'}`}
       aria-hidden="true"
     />
     <div
-      className={`absolute inset-[3px] border rounded-[0.2rem] ${surface === 'night' ? 'border-gold-dark/25' : 'border-gold-dark/35'}`}
+      className={`absolute inset-[4px] border rounded-[1rem] ${surface === 'night' ? 'border-pink/15' : 'border-pink/25'}`}
       aria-hidden="true"
     />
-    <CornerFlourish className="absolute -top-1.5 -left-1.5 w-8 h-8 z-10 opacity-85" tone={surface === 'night' ? CHAMPAGNE : GOLD} />
-    <CornerFlourish className="absolute -top-1.5 -right-1.5 w-8 h-8 z-10 -scale-x-100 opacity-85" tone={surface === 'night' ? CHAMPAGNE : GOLD} />
-    <CornerFlourish className="absolute -bottom-1.5 -left-1.5 w-8 h-8 z-10 -scale-y-100 opacity-85" tone={surface === 'night' ? CHAMPAGNE : GOLD} />
-    <CornerFlourish className="absolute -bottom-1.5 -right-1.5 w-8 h-8 z-10 -scale-100 opacity-85" tone={surface === 'night' ? CHAMPAGNE : GOLD} />
+    <FrameCorners tone={surface === 'night' ? CHAMPAGNE : GOLD} />
     <div className={`relative ${innerClassName}`}>{children}</div>
   </div>
 )
 
-// RoyalPanel — slim framed information panel
+// RoyalPanel — soft framed information panel
 export const RoyalPanel = ({ children, className = '', icon: Icon = null, title, surface = 'parchment' }) => {
   const isNight = surface === 'night'
   return (
     <div
-      className={`relative rounded-royal ${
+      className={`relative rounded-softer overflow-hidden ${
         isNight
-          ? 'bg-royal/80 border border-champagne/35 shadow-royal'
-          : 'parchment paper-grain paper-edge border border-champagne/50 shadow-royal'
+          ? 'bg-royal/75 border border-champagne/30 shadow-princess'
+          : 'parchment paper-grain paper-edge border border-champagne/45 shadow-princess'
       } ${className}`}
     >
-      <div className={`absolute inset-[3px] border rounded-[0.2rem] pointer-events-none ${isNight ? 'border-champagne/15' : 'border-gold-dark/30'}`} aria-hidden="true" />
-      <CornerFlourish className="absolute -top-1.5 -left-1.5 w-8 h-8 opacity-85" tone={isNight ? CHAMPAGNE : GOLD} />
-      <CornerFlourish className="absolute -top-1.5 -right-1.5 w-8 h-8 -scale-x-100 opacity-85" tone={isNight ? CHAMPAGNE : GOLD} />
-      <CornerFlourish className="absolute -bottom-1.5 -left-1.5 w-8 h-8 -scale-y-100 opacity-85" tone={isNight ? CHAMPAGNE : GOLD} />
-      <CornerFlourish className="absolute -bottom-1.5 -right-1.5 w-8 h-8 -scale-100 opacity-85" tone={isNight ? CHAMPAGNE : GOLD} />
+      <div className={`absolute inset-[4px] border rounded-[1rem] pointer-events-none ${isNight ? 'border-champagne/12' : 'border-pink/20'}`} aria-hidden="true" />
+      <FrameCorners tone={isNight ? CHAMPAGNE : GOLD} size="w-10 h-10" />
+      {!isNight && <div className="absolute inset-0 rounded-softer princess-sheen opacity-60" aria-hidden="true" />}
       {title && (
-        <div className="relative flex items-center gap-3 px-5 pt-5 sm:px-7 sm:pt-6">
+        <div className="relative flex items-center gap-3 px-6 pt-6 sm:px-8 sm:pt-7">
           {Icon && (
-            <span className={`p-1.5 rounded-royal border shadow-inner ${isNight ? 'bg-moon/40 border-champagne/40 text-champagne' : 'bg-gold/15 border-champagne/50 text-bronze'}`}>
-              <Icon size={16} strokeWidth={1.5} />
+            <span className={`p-2 rounded-full border shadow-inner ${isNight ? 'bg-moon/40 border-champagne/40 text-champagne' : 'bg-pink/20 border-champagne/45 text-bronze'}`}>
+              <Icon size={15} strokeWidth={1.5} />
             </span>
           )}
-          <h3 className={`font-display text-2xl font-semibold ${isNight ? 'text-champagne' : 'text-ink'}`}>{title}</h3>
+          <div>
+            <h3 className={`font-display text-2xl font-semibold ${isNight ? 'text-champagne' : 'text-ink'}`}>{title}</h3>
+            <div className={`mt-1.5 h-px w-12 ${isNight ? 'bg-champagne/35' : 'bg-gradient-to-r from-pink/60 to-transparent'}`} aria-hidden="true" />
+          </div>
         </div>
       )}
       <div className="relative">{children}</div>
@@ -683,14 +689,14 @@ export const NightBackdrop = ({
 // variant: 'gold' (champagne gradient), 'parchment' (ivory paper), 'night' (navy + gold edge)
 export const RoyalButton = ({ children, className = '', variant = 'gold', href, ...props }) => {
   const styles = {
-    gold: 'bg-gradient-to-br from-champagne via-gold to-gold-dark text-[#3A2A1E] border-champagne/55 shadow-[0_10px_28px_rgba(0,0,0,0.28)] hover:brightness-105 hover:-translate-y-0.5',
-    parchment: 'parchment paper-grain text-ink border-champagne/45 hover:border-champagne/70 hover:-translate-y-0.5',
-    night: 'bg-royal/80 text-champagne border-champagne/30 hover:border-champagne/55 hover:text-ivory hover:-translate-y-0.5',
+    gold: 'bg-gradient-to-br from-champagne via-gold to-pink/70 text-[#3A2A1E] border-champagne/50 shadow-glow hover:brightness-105 hover:-translate-y-0.5',
+    parchment: 'parchment paper-grain text-ink border-pink/35 hover:border-champagne/60 hover:-translate-y-0.5',
+    night: 'bg-royal/80 text-champagne border-champagne/30 hover:border-pink/40 hover:text-ivory hover:-translate-y-0.5',
   }
-  const cls = `group relative inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-royal border text-[12px] tracking-[0.22em] uppercase font-medium transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne/50 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:translate-y-0 ${styles[variant]} ${className}`
+  const cls = `group relative inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full border text-[12px] tracking-[0.2em] uppercase font-medium transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne/50 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:translate-y-0 ${styles[variant]} ${className}`
   const inner = (
     <>
-      <span className="absolute inset-[3px] rounded-[0.2rem] border border-current opacity-[0.12] pointer-events-none" aria-hidden="true" />
+      <span className="absolute inset-[3px] rounded-full border border-current opacity-[0.14] pointer-events-none" aria-hidden="true" />
       {children}
     </>
   )
@@ -703,10 +709,10 @@ export const RoyalButton = ({ children, className = '', variant = 'gold', href, 
 // RoyalBadge — compact parchment/gold label for chapters, dates, categories
 export const RoyalBadge = ({ children, className = '', night = false }) => (
   <span
-    className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border text-[11px] tracking-widest-story uppercase font-medium ${
+    className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border text-[11px] tracking-[0.18em] uppercase font-medium ${
       night
-        ? 'bg-royal/80 border-champagne/40 text-champagne'
-        : 'parchment paper-grain border-champagne/50 text-bronze shadow-sm'
+        ? 'bg-royal/80 border-champagne/35 text-champagne'
+        : 'parchment paper-grain border-pink/35 text-bronze shadow-sm'
     } ${className}`}
   >
     {children}
@@ -745,14 +751,16 @@ export const ChapterDivider = ({ className = '', label }) => (
   </div>
 )
 
-// Small ornamental divider inside cards
+// Soft princess divider inside cards — pearl + blush rose
 export const CardOrnament = ({ className = '', tone = GOLD }) => (
-  <div className={`flex items-center gap-2 ${className}`} aria-hidden="true">
-    <span className="h-px flex-1" style={{ background: `linear-gradient(to right, transparent, ${tone}aa)` }} />
-    <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-      <circle cx="6" cy="6" r="4.5" stroke={tone} strokeWidth="1" opacity="0.85" />
-      <circle cx="6" cy="6" r="1.4" fill={tone} opacity="0.9" />
+  <div className={`flex items-center gap-2.5 ${className}`} aria-hidden="true">
+    <span className="h-px flex-1" style={{ background: `linear-gradient(to right, transparent, ${tone}99)` }} />
+    <svg width="18" height="14" viewBox="0 0 18 14" fill="none">
+      <path d="M9 2 C7 2 5.5 3.5 5.5 5.2 C5.5 8 9 11.5 9 11.5 C9 11.5 12.5 8 12.5 5.2 C12.5 3.5 11 2 9 2Z" fill="#E0A8BA" opacity="0.75" />
+      <circle cx="9" cy="5" r="1.2" fill="#FFF8E8" opacity="0.9" />
+      <circle cx="3" cy="7" r="1" fill={tone} opacity="0.55" />
+      <circle cx="15" cy="7" r="1" fill={tone} opacity="0.55" />
     </svg>
-    <span className="h-px flex-1" style={{ background: `linear-gradient(to left, transparent, ${tone}aa)` }} />
+    <span className="h-px flex-1" style={{ background: `linear-gradient(to left, transparent, ${tone}99)` }} />
   </div>
 )

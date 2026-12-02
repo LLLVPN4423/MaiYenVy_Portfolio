@@ -322,10 +322,10 @@ const Portfolio = () => {
                   whileHover={reduceMotion ? {} : { y: -1 }}
                   whileTap={reduceMotion ? {} : { scale: 0.98 }}
                   aria-pressed={isActive}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-royal text-[11px] tracking-[0.18em] uppercase font-medium transition-all duration-300 border focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne/50 ${
+                  className={`flex items-center gap-2 px-4 py-2 rounded-full text-[11px] tracking-[0.16em] uppercase font-medium transition-all duration-300 border focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne/50 ${
                     isActive
-                      ? 'parchment paper-grain text-ink border-champagne/65'
-                      : 'bg-navy/70 text-champagne/60 border-champagne/20 hover:border-champagne/45 hover:text-champagne'
+                      ? 'parchment paper-grain text-ink border-pink/45 shadow-glow'
+                      : 'bg-navy/70 text-champagne/60 border-champagne/20 hover:border-pink/35 hover:text-champagne'
                   }`}
                 >
                   {Icon && <Icon size={14} strokeWidth={1.5} />}
@@ -357,49 +357,49 @@ const Portfolio = () => {
                 className="group relative"
               >
                 {/* Vintage illustrated plate */}
-                <div className="relative royal-frame p-1 sm:p-[5px] shadow-royal hover:shadow-royal-lg transition-shadow duration-500">
-                  <CornerFlourish className="absolute -top-1.5 -left-1.5 w-7 h-7 opacity-85 z-10" tone="#E8D4A8" />
-                  <CornerFlourish className="absolute -top-1.5 -right-1.5 w-7 h-7 -scale-x-100 opacity-85 z-10" tone="#E8D4A8" />
-                  <CornerFlourish className="absolute -bottom-1.5 -left-1.5 w-7 h-7 -scale-y-100 opacity-85 z-10" tone="#E8D4A8" />
-                  <CornerFlourish className="absolute -bottom-1.5 -right-1.5 w-7 h-7 -scale-100 opacity-85 z-10" tone="#E8D4A8" />
-                  <div className="absolute inset-[2px] rounded-[0.2rem] border border-champagne/35 pointer-events-none" aria-hidden="true" />
+                <div className="relative royal-frame p-1.5 sm:p-2 shadow-princess hover:shadow-princess-lg transition-shadow duration-500">
+                  <CornerFlourish className="absolute -top-2 -left-2 w-10 h-10 opacity-90 z-10" tone="#E8D4A8" />
+                  <CornerFlourish className="absolute -top-2 -right-2 w-10 h-10 -scale-x-100 opacity-90 z-10" tone="#E8D4A8" />
+                  <CornerFlourish className="absolute -bottom-2 -left-2 w-10 h-10 -scale-y-100 opacity-90 z-10" tone="#E8D4A8" />
+                  <CornerFlourish className="absolute -bottom-2 -right-2 w-10 h-10 -scale-100 opacity-90 z-10" tone="#E8D4A8" />
+                  <div className="absolute inset-[3px] rounded-[1.05rem] border border-champagne/40 pointer-events-none" aria-hidden="true" />
+                  <div className="absolute inset-[7px] rounded-[0.9rem] border border-pink/20 pointer-events-none" aria-hidden="true" />
 
                   <div
-                    className="relative overflow-hidden rounded-[0.15rem] bg-[#F8F1E3] border border-[#2A1F16]/25 cursor-pointer"
+                    className="relative overflow-hidden rounded-[0.95rem] bg-[#F8F1E3] border border-[#2A1F16]/15 cursor-pointer"
                     onClick={() => openMedia(project)}
                     role="button"
                     tabIndex={0}
                     onKeyDown={(e) => { if (e.key === 'Enter') openMedia(project) }}
                     aria-label={`Xem ${project.title}`}
                   >
-                    <div className="relative aspect-[4/3] overflow-hidden m-1 rounded-[0.1rem]">
+                    <div className="relative aspect-[4/3] overflow-hidden m-1.5 rounded-[0.75rem]">
                       <LazyImage
                         src={project.thumbnail}
                         alt={project.title}
-                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                       />
 
-                      <div className="absolute top-2 left-2 flex flex-col items-start gap-1 z-[1]">
-                        <RoyalBadge className="!bg-[#F5EBDD]/95 backdrop-blur-sm !border-champagne/55 !text-bronze">
+                      <div className="absolute top-2.5 left-2.5 flex flex-col items-start gap-1.5 z-[1]">
+                        <RoyalBadge className="!bg-[#F5EBDD]/95 !border-pink/35 !text-bronze">
                           {categories.find(c => c.id === project.category)?.name}
                         </RoyalBadge>
                         {project.mock && (
-                          <RoyalBadge className="!bg-lilac/90 backdrop-blur-sm !border-bronze/25 !text-bronze">
+                          <RoyalBadge className="!bg-lilac/90 !border-bronze/20 !text-bronze">
                             Minh họa
                           </RoyalBadge>
                         )}
                       </div>
 
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#1A1208]/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-4">
-                        <span className="px-4 py-1.5 parchment paper-grain text-bronze text-xs tracking-widest-story uppercase rounded-royal border border-champagne/50 translate-y-3 group-hover:translate-y-0 transition-transform duration-500 shadow-sm">
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#1A1208]/65 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-4">
+                        <span className="px-4 py-1.5 parchment paper-grain text-bronze text-xs tracking-[0.18em] uppercase rounded-full border border-pink/35 translate-y-3 group-hover:translate-y-0 transition-transform duration-500 shadow-sm">
                           {project.type === 'video' ? 'Mở cuộn phim' : 'Mở trang này'}
                         </span>
                       </div>
                     </div>
 
-                    {/* Manuscript caption slip */}
-                    <div className="parchment paper-grain paper-edge mx-1 mb-1 mt-0 rounded-[0.15rem] border border-champagne/35 px-4 py-3.5">
-                      <CardOrnament className="mb-2" />
+                    <div className="parchment paper-grain paper-edge mx-1.5 mb-1.5 mt-0 rounded-[0.75rem] border border-pink/25 px-4 py-3.5">
+                      <CardOrnament className="mb-2.5" />
                       <h3 className="font-display text-xl font-semibold text-ink mb-1 leading-snug group-hover:text-bronze transition-colors">
                         {project.title}
                       </h3>

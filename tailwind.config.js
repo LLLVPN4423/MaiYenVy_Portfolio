@@ -59,18 +59,18 @@ export default {
         'widest-story': '0.35em',
       },
       borderRadius: {
-        // Royal gallery frames — nearly rectangular, not pill-soft
-        soft: '0.5rem',
-        softer: '0.625rem',
-        royal: '0.375rem',
+        // Soft princess — rounded storybook panels (not sharp boxes, not full pills)
+        soft: '1rem',
+        softer: '1.35rem',
+        royal: '1.15rem',
         pill: '9999px',
       },
       boxShadow: {
-        princess: '0 18px 50px rgba(60,30,55,0.35), 0 0 40px rgba(224,168,186,0.08)',
-        'princess-lg': '0 28px 70px rgba(40,20,50,0.45), 0 0 55px rgba(232,212,168,0.12)',
-        glow: '0 0 28px rgba(232,212,168,0.25), 0 0 60px rgba(224,168,186,0.12)',
-        royal: '0 16px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(232,212,168,0.2), inset 0 1px 0 rgba(255,248,230,0.35)',
-        'royal-lg': '0 24px 60px rgba(0,0,0,0.55), 0 0 0 1px rgba(232,212,168,0.25), inset 0 1px 0 rgba(255,248,230,0.4)',
+        princess: '0 18px 48px rgba(60,30,55,0.28), 0 0 36px rgba(224,168,186,0.14)',
+        'princess-lg': '0 28px 70px rgba(40,20,50,0.38), 0 0 50px rgba(224,168,186,0.18), 0 0 80px rgba(232,212,168,0.08)',
+        glow: '0 0 24px rgba(232,212,168,0.3), 0 0 48px rgba(224,168,186,0.16)',
+        royal: '0 14px 36px rgba(0,0,0,0.38), 0 0 0 1px rgba(232,212,168,0.22), 0 0 28px rgba(224,168,186,0.1), inset 0 1px 0 rgba(255,248,230,0.45)',
+        'royal-lg': '0 22px 56px rgba(0,0,0,0.42), 0 0 0 1px rgba(232,212,168,0.28), 0 0 40px rgba(224,168,186,0.12), inset 0 1px 0 rgba(255,248,230,0.5)',
       },
     },
   },
