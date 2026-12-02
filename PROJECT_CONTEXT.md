@@ -4,7 +4,7 @@
 >
 > Detailed audit evidence lives in `docs/project-intelligence/` (14 documents). This file summarizes verified state and tracks change history — it intentionally does not duplicate those docs.
 >
-> **Last verified:** 2026-12-03 · **Last context update:** 2026-12-03 (Soft princess frames + richer ornaments)
+> **Last verified:** 2026-12-03 · **Last context update:** 2026-12-03 (Design refinement pass — deploying)
 
 ---
 
@@ -292,16 +292,26 @@ Active issues (mirrors `docs/project-intelligence/TECHNICAL_DEBT.md`; remove onl
 - **Validation:** code inspection.
 - **Remaining issues:** post-end freeze could still occur via timer cleanup bug (fixed in CHANGE-011).
 
+### CHANGE-024 — 2026-12-03
+- **Agent/IDE:** Cursor (Composer)
+- **Task:** Design refinement & experience polish (preserve identity — no redesign)
+- **Type:** Visual Refinement / UX
+- **Status:** COMPLETED — committing & pushing to origin/main
+- **Direction:** Keep ~85% Midnight Royal / princess storybook; refine execution only.
+- **Files modified:** `Hero.jsx` (restored portrait + parchment composition with warm tone), `About.jsx` (GPA badges; skills as tags without fake % bars; email-only quick link), `Experience.jsx` (vine connectors + spacing; beanstalk preserved), `Contact.jsx` (area-level location only), `Intro.jsx` (clearer Skip), `App.jsx` (fewer ambient particles: 22 flies / 3 spirits), `PROJECT_CONTEXT.md`
+- **Reason:** Owner brief: refine/enhance/polish — do not redesign; do not deploy without permission.
+- **Validation:** code review of section refinements; browser QA pending owner review / optional preview.
+- **Remaining issues:** TD-02, TD-10.
+
 ### CHANGE-023 — 2026-12-03
 - **Agent/IDE:** Cursor (Composer)
 - **Task:** Remove remaining portrait (Hero) — About already portrait-free
 - **Type:** Content / Layout
-- **Status:** COMPLETED — committing & pushing to origin/main
-- **Files modified:** `src/components/Hero.jsx` (removed AntiquePhotoFrame / portrait.jpg; centered storybook opening only), `PROJECT_CONTEXT.md`
-- **Note:** About (`chương một`) already had no portrait since CHANGE-020/021; the ID photo still visible was Hero. `public/portrait.jpg` left on disk unused by UI.
+- **Status:** SUPERSEDED in part by CHANGE-024 (Hero portrait restored per refinement brief)
+- **Files modified:** `src/components/Hero.jsx` (temporarily removed portrait), `PROJECT_CONTEXT.md`
 - **Reason:** Owner reported chapter-1 photo still present.
-- **Validation:** grep confirms no `portrait.jpg` / AntiquePhotoFrame usage in src components.
-- **Remaining issues:** TD-02, TD-10.
+- **Validation:** later restored — refinement brief requires portrait+intro composition.
+- **Remaining issues:** see CHANGE-024.
 
 ### CHANGE-022 — 2026-12-03
 - **Agent/IDE:** Cursor (Composer)

@@ -329,11 +329,11 @@ const Intro = ({ onComplete }) => {
           {phase !== 'error' && !fading && (
             <button
               onClick={skip}
-              className={`absolute top-6 right-6 z-20 px-5 py-2 rounded-full border border-champagne/40 bg-[#16122a]/78 text-champagne text-xs tracking-widest-story uppercase backdrop-blur-sm hover:bg-royal/90 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne ${
-                immersive ? 'opacity-30 hover:opacity-90' : ''
+              className={`absolute top-5 right-5 sm:top-6 sm:right-6 z-30 px-5 py-2.5 rounded-full border border-champagne/50 bg-[#12101c]/92 text-champagne text-xs tracking-[0.2em] uppercase shadow-princess hover:bg-royal/95 hover:border-pink/40 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne ${
+                immersive ? 'opacity-50 hover:opacity-100' : ''
               }`}
             >
-              Bỏ qua
+              Bỏ qua intro
             </button>
           )}
         </motion.div>

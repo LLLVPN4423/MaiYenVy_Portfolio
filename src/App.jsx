@@ -34,7 +34,7 @@ function Footer() {
         </p>
         <OrnamentDivider />
         <p className="mt-7 text-night/30 text-[10px] tracking-[0.28em] uppercase">
-          Midnight Editorial Manuscript
+          Midnight Royal · Vintage Storybook
         </p>
       </div>
     </footer>
@@ -47,8 +47,8 @@ function App() {
   return (
     <div className="relative min-h-screen bg-midnight text-night">
       {/* Ambient night life — above section paint (z-24/25), below nav/modals (z-50) */}
-      <AmbientGardenSpirits count={4} />
-      <AmbientFireflies count={32} />
+      <AmbientGardenSpirits count={3} />
+      <AmbientFireflies count={22} />
 
       <Intro onComplete={() => setIntroComplete(true)} />
       <Navbar />
