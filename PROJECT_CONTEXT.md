@@ -292,6 +292,17 @@ Active issues (mirrors `docs/project-intelligence/TECHNICAL_DEBT.md`; remove onl
 - **Validation:** code inspection.
 - **Remaining issues:** post-end freeze could still occur via timer cleanup bug (fixed in CHANGE-011).
 
+### CHANGE-023 — 2026-12-03
+- **Agent/IDE:** Cursor (Composer)
+- **Task:** Remove remaining portrait (Hero) — About already portrait-free
+- **Type:** Content / Layout
+- **Status:** COMPLETED — committing & pushing to origin/main
+- **Files modified:** `src/components/Hero.jsx` (removed AntiquePhotoFrame / portrait.jpg; centered storybook opening only), `PROJECT_CONTEXT.md`
+- **Note:** About (`chương một`) already had no portrait since CHANGE-020/021; the ID photo still visible was Hero. `public/portrait.jpg` left on disk unused by UI.
+- **Reason:** Owner reported chapter-1 photo still present.
+- **Validation:** grep confirms no `portrait.jpg` / AntiquePhotoFrame usage in src components.
+- **Remaining issues:** TD-02, TD-10.
+
 ### CHANGE-022 — 2026-12-03
 - **Agent/IDE:** Cursor (Composer)
 - **Task:** Soften square frames + richer princess ornamentation
