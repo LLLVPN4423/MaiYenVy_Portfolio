@@ -1,8 +1,8 @@
 # Mai Yến Vy — Portfolio
 
-Portfolio cá nhân SPA theo phong cách **Midnight Royal · Vintage Storybook**: intro điện ảnh, giấy parchment, khung vàng champagne, đom đóm, và timeline “cây đậu thần”.
+Personal SPA portfolio in the **Midnight Royal · Vintage Storybook** style: cinematic intro, parchment panels, champagne frames, fireflies, and a “beanstalk” experience timeline.
 
-**Live:** [https://LLLVPN4423.github.io/MaiYenVy_Portfolio/](https://LLLVPN4423.github.io/MaiYenVy_Portfolio/)
+**Live:** [lllvpn4423.github.io/MaiYenVy_Portfolio](https://LLLVPN4423.github.io/MaiYenVy_Portfolio/)
 
 Chủ nhân: **Mai Yến Vy** — sinh viên Văn hóa học & Báo chí (ĐH KHXH&NV – ĐHQG TP.HCM).
 
@@ -100,6 +100,10 @@ Sau khi Actions xanh, hard-refresh trang live. Để xem lại intro: xóa `sess
 
 - Một số item thiết kế vẫn là minh họa Unsplash (badge **Minh họa**).
 - Chi tiết kiến trúc / nợ kỹ thuật: `PROJECT_CONTEXT.md` và `docs/project-intelligence/`.
+
+## Credits
+
+Thiết kế & triển khai bởi **[Ly Thanh Loi](https://ly-thanh-loi-porfolio.vercel.app/)** · [Digital Archive (GitHub)](https://github.com/LLLVPN4423/LyThanhLoi_Porfolio)
 
 ## License
 
