@@ -4,7 +4,7 @@
 >
 > Detailed audit evidence lives in `docs/project-intelligence/` (14 documents). This file summarizes verified state and tracks change history — it intentionally does not duplicate those docs.
 >
-> **Last verified:** 2026-12-03 · **Last context update:** 2026-12-03 (Design refinement pass — deploying)
+> **Last verified:** 2026-12-08 · **Last context update:** 2026-12-08 (README + GitHub repo description)
 
 ---
 
@@ -291,6 +291,17 @@ Active issues (mirrors `docs/project-intelligence/TECHNICAL_DEBT.md`; remove onl
 - **Reason:** Owner screenshot showed solid gold→pink gradient before playback; reported long hang after video.
 - **Validation:** code inspection.
 - **Remaining issues:** post-end freeze could still occur via timer cleanup bug (fixed in CHANGE-011).
+
+### CHANGE-025 — 2026-12-08
+- **Agent/IDE:** Cursor (Composer)
+- **Task:** Refresh README + GitHub repo description/homepage/topics
+- **Type:** Docs / Repo metadata
+- **Status:** COMPLETED — committing & pushing to origin/main
+- **Files modified:** `README.md` (rewritten for Midnight Royal product), `PROJECT_CONTEXT.md`
+- **Remote:** `gh repo edit` — description, homepage `https://LLLVPN4423.github.io/MaiYenVy_Portfolio/`, topics: portfolio, react, vite, tailwindcss, github-pages, framer-motion, vietnamese
+- **Reason:** Owner: README and GitHub description were outdated vs current product.
+- **Validation:** `gh repo view` after edit; README content matches live sections/stack.
+- **Remaining issues:** TD-02, TD-10.
 
 ### CHANGE-024 — 2026-12-03
 - **Agent/IDE:** Cursor (Composer)

@@ -1,200 +1,106 @@
-# Portfolio Website - Sinh viên ngành Truyền thông
+# Mai Yến Vy — Portfolio
 
-Một trang web Portfolio cá nhân dạng Landing Page (Single Page Application) dành cho sinh viên ngành Truyền thông, Văn hóa và Social Media.
+Portfolio cá nhân SPA theo phong cách **Midnight Royal · Vintage Storybook**: intro điện ảnh, giấy parchment, khung vàng champagne, đom đóm, và timeline “cây đậu thần”.
 
-## 🎨 Tính năng
+**Live:** [https://LLLVPN4423.github.io/MaiYenVy_Portfolio/](https://LLLVPN4423.github.io/MaiYenVy_Portfolio/)
 
-- **Hero Section**: Giới thiệu tên, vị trí, câu quote và nút CTA
-- **About Me**: Giới thiệu bản thân, kỹ năng mềm và kỹ năng chuyên môn
-- **Portfolio**: Hệ thống filter mượt mà với 5 danh mục dự án:
-  - Biên tập & Biên kịch (Text, kịch bản, bài viết)
-  - Content Creator (Chiến dịch social media)
-  - Media & Chụp ảnh (Gallery lưới ảnh)
-  - Quay dựng (Video thumbnails với player)
-  - Thiết kế (Poster, ấn phẩm đồ họa)
-- **Contact**: Icon mạng xã hội và địa chỉ email
-- **Responsive**: Hoạt động hoàn hảo trên Desktop, Tablet và Mobile
-- **Animations**: Hiệu ứng mượt mà với Framer Motion
+Chủ nhân: **Mai Yến Vy** — sinh viên Văn hóa học & Báo chí (ĐH KHXH&NV – ĐHQG TP.HCM).
 
-## 🛠️ Công nghệ sử dụng
+---
 
-- **React 18** - Frontend framework
-- **Tailwind CSS** - Styling
-- **Framer Motion** - Animations
-- **Lucide React** - Icons
-- **Vite** - Build tool
+## Tính năng
 
-## 📦 Cài đặt
+| Phần | Nội dung |
+|---|---|
+| **Intro** | Video cinematic (có thể bỏ qua); bloom vào trang chính |
+| **Hero** | Chân dung khung cổ điển + panel giấy mở đầu |
+| **About** | Câu chuyện, GPA badges, kỹ năng mềm / chuyên môn |
+| **Experience** | Timeline beanstalk — mỗi nấc một trải nghiệm |
+| **Portfolio** | Lọc theo danh mục, lưới ảnh, lightbox; video modal (local) |
+| **Contact** | Thư mời parchment — email / điện thoại / khu vực |
 
-### 1. Cài đặt dependencies
+Giao diện tiếng Việt · responsive · Framer Motion (tôn trọng `prefers-reduced-motion`).
+
+---
+
+## Công nghệ
+
+- React 18 · Vite 5 · Tailwind CSS 3
+- Framer Motion · lucide-react
+- Deploy: GitHub Pages + Actions (push `main`)
+- Fonts: EB Garamond · Great Vibes · Source Sans 3
+
+---
+
+## Chạy local
 
 ```bash
 npm install
-```
-
-### 2. Chạy development server
-
-```bash
-npm run dev
-```
-
-Truy cập `http://localhost:3000` để xem trang web.
-
-### 3. Build cho production
-
-```bash
+npm run dev      # http://localhost:3000
 npm run build
-```
-
-File build sẽ nằm trong thư mục `dist/`.
-
-### 4. Preview production build
-
-```bash
 npm run preview
 ```
 
-## 🎯 Tùy chỉnh nội dung
+> `vite.config.js` đặt `base: '/MaiYenVy_Portfolio/'` — bắt buộc cho GitHub Pages.
 
-### 1. Thay đổi thông tin cá nhân
+---
 
-Mở file `src/components/Hero.jsx` và chỉnh sửa:
+## Cập nhật nội dung
 
-```javascript
-const config = {
-  name: '[Tên của bạn]', // Thay tên thực tế
-  position: 'Sinh viên ngành Truyền thông & Sáng tạo nội dung',
-  quote: '"Chuyển đổi ý tưởng thành trải nghiệm số ấn tượng"',
-  ctaText: 'Xem dự án',
-}
-```
+Nội dung nằm trong các mảng/constants trong component (không có CMS):
 
-### 2. Thay đổi thông tin giới thiệu
+| Muốn sửa | File |
+|---|---|
+| Tên, quote, CTA | `src/components/Hero.jsx` |
+| Bio, kỹ năng | `src/components/About.jsx` |
+| Kinh nghiệm | `src/components/Experience.jsx` |
+| Dự án / ảnh | `src/components/Portfolio.jsx` (+ file ảnh ở `public/`) |
+| Liên hệ | `src/components/Contact.jsx` |
+| Intro video | `public/midnight-royal-intro-desktop.mp4` |
 
-Mở file `src/components/About.jsx` và chỉnh sửa:
+**Ảnh portfolio:** đặt file phẳng trong `public/`, rồi tham chiếu theo pattern raw GitHub trong `Portfolio.jsx` / `About.jsx`.
 
-```javascript
-const config = {
-  description: `Mô tả về bản thân...`,
-  softSkills: [
-    { name: 'Làm việc nhóm', icon: User },
-    { name: 'Sáng tạo', icon: Sparkles },
-    // Thêm kỹ năng khác
-  ],
-  technicalSkills: [
-    'Content Writing',
-    'Social Media Marketing',
-    // Thêm kỹ năng chuyên môn khác
-  ],
-}
-```
+**Không commit** thư mục lớn gitignored: `public/media/`, `public/videos/` (video danh mục “Quay dựng” hiện 404 trên Pages).
 
-### 3. Thay đổi thông tin liên hệ
+---
 
-Mở file `src/components/Contact.jsx` và chỉnh sửa:
-
-```javascript
-const config = {
-  email: 'email@example.com', // Thay email thực tế
-  socialLinks: {
-    facebook: 'https://facebook.com/yourprofile',
-    instagram: 'https://instagram.com/yourprofile',
-    linkedin: 'https://linkedin.com/in/yourprofile',
-    behance: 'https://behance.net/yourprofile',
-  },
-}
-```
-
-### 4. Thêm/Sửa dự án
-
-Mở file `src/components/Portfolio.jsx` và chỉnh sửa mảng `projects`:
-
-```javascript
-const projects = [
-  {
-    id: 1,
-    category: 'editor', // editor, creator, media, video, design
-    title: 'Tên dự án',
-    description: 'Mô tả ngắn về dự án',
-    thumbnail: 'URL_ảnh_thumbnail',
-    type: 'text', // text, social, gallery, video, design
-    videoUrl: 'URL_video_embed' // Chỉ cần cho type='video'
-  },
-  // Thêm dự án khác
-]
-```
-
-### 5. Thay đổi màu sắc
-
-Mở file `tailwind.config.js` và chỉnh sửa:
-
-```javascript
-theme: {
-  extend: {
-    colors: {
-      primary: '#6366f1',    // Màu chính
-      secondary: '#8b5cf6',  // Màu phụ
-      dark: '#0f172a',       // Màu nền tối
-      light: '#f8fafc',      // Màu nền sáng
-    },
-  },
-}
-```
-
-## 📁 Cấu trúc thư mục
+## Cấu trúc
 
 ```
-portfolio-website/
-├── public/              # Static assets
+MaiYenVy_Portfolio/
+├── public/                 # ảnh deployable + intro MP4
 ├── src/
-│   ├── components/      # React components
-│   │   ├── About.jsx
-│   │   ├── Contact.jsx
-│   │   ├── Hero.jsx
-│   │   ├── Navbar.jsx
-│   │   └── Portfolio.jsx
-│   ├── App.jsx           # Main component
-│   ├── main.jsx          # Entry point
-│   └── index.css         # Global styles
-├── index.html            # HTML template
-├── package.json          # Dependencies
-├── tailwind.config.js    # Tailwind configuration
-├── vite.config.js        # Vite configuration
-└── README.md             # This file
+│   ├── components/
+│   │   ├── Intro.jsx
+│   │   ├── Hero.jsx · About.jsx · Experience.jsx
+│   │   ├── Portfolio.jsx · Contact.jsx · Navbar.jsx
+│   │   └── decor/Ornaments.jsx
+│   ├── App.jsx · main.jsx · index.css
+├── .github/workflows/deploy.yml
+├── PROJECT_CONTEXT.md      # bộ nhớ dự án cho agent
+├── AGENTS.md
+└── docs/project-intelligence/
 ```
 
-## 🚀 Deploy
+---
 
-### GitHub Pages
+## Deploy
 
-1. Push code lên GitHub
-2. Vào Settings > Pages
-3. Chọn branch và folder (gh-pages hoặc main)
-4. Deploy
+Push / merge vào `main` → workflow **Deploy to GitHub Pages** chạy tự động.
 
-### Vercel
+```bash
+git push origin main
+```
 
-1. Push code lên GitHub
-2. Import project trên Vercel
-3. Deploy tự động
+Sau khi Actions xanh, hard-refresh trang live. Để xem lại intro: xóa `sessionStorage` key `midnight-intro-seen-v2`.
 
-### Netlify
+---
 
-1. Build command: `npm run build`
-2. Publish directory: `dist`
-3. Deploy
+## Ghi chú
 
-## 📝 Ghi chú
+- Một số item thiết kế vẫn là minh họa Unsplash (badge **Minh họa**).
+- Chi tiết kiến trúc / nợ kỹ thuật: `PROJECT_CONTEXT.md` và `docs/project-intelligence/`.
 
-- Ảnh placeholder sử dụng Unsplash API
-- Video embed sử dụng YouTube iframe
-- Tất cả animations sử dụng Framer Motion
-- Responsive design với mobile-first approach
+## License
 
-## 🤝 Đóng góp
-
-Feel free to fork và customize theo nhu cầu cá nhân!
-
-## 📄 License
-
-MIT License - Tự do sử dụng cho mục đích cá nhân
+MIT — dùng cho mục đích cá nhân / portfolio.
