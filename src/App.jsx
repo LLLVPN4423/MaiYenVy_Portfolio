@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useState } from 'react'
+import React, { Suspense, lazy, useCallback, useEffect, useState } from 'react'
 import Navbar from './components/Navbar'
 import Intro from './components/Intro'
 import {
@@ -11,10 +11,22 @@ const About = lazy(() => import('./components/About'))
 const Experience = lazy(() => import('./components/Experience'))
 const Portfolio = lazy(() => import('./components/Portfolio'))
 const Contact = lazy(() => import('./components/Contact'))
+const KingdomExperience = lazy(() => import('./world/KingdomExperience'))
+
+const VIEW_KEY = 'portfolio-view-mode-v2'
+
+function detectWebGL() {
+  try {
+    const c = document.createElement('canvas')
+    return !!(c.getContext('webgl') || c.getContext('experimental-webgl'))
+  } catch {
+    return false
+  }
+}
 
 function LoadingFallback() {
   return (
-    <div className="flex items-center justify-center py-24 bg-midnight">
+    <div className="flex items-center justify-center py-24 bg-midnight min-h-[40vh]">
       <div className="w-10 h-10 rounded-full border-2 border-gold/30 border-t-champagne animate-spin" />
     </div>
   )
@@ -34,24 +46,36 @@ function Footer() {
         </p>
         <OrnamentDivider />
         <p className="mt-7 text-night/30 text-[10px] tracking-[0.28em] uppercase">
-          Midnight Royal · Vintage Storybook
+          Midnight Royal · Enchanted Kingdom
         </p>
       </div>
     </footer>
   )
 }
 
-function App() {
+function ClassicApp({ onRequestKingdom, showKingdomCta }) {
   const [introComplete, setIntroComplete] = useState(false)
 
   return (
     <div className="relative min-h-screen bg-midnight text-night">
-      {/* Ambient night life — above section paint (z-24/25), below nav/modals (z-50) */}
       <AmbientGardenSpirits count={3} />
-      <AmbientFireflies count={22} />
+      <AmbientFireflies count={18} />
 
       <Intro onComplete={() => setIntroComplete(true)} />
       <Navbar />
+
+      {showKingdomCta && (
+        <div className="fixed bottom-5 right-5 z-[60]">
+          <button
+            type="button"
+            onClick={onRequestKingdom}
+            className="px-4 py-2.5 rounded-full border border-champagne/45 bg-[#0E101C]/9 text-champagne text-[10px] tracking-[0.2em] uppercase shadow-princess backdrop-blur-sm hover:border-pink/50"
+          >
+            Vào vương quốc 2.5D
+          </button>
+        </div>
+      )}
+
       <main className="relative z-[2]">
         <Suspense fallback={<LoadingFallback />}>
           <Hero introComplete={introComplete} />
@@ -75,6 +99,55 @@ function App() {
       </main>
       <Footer />
     </div>
+  )
+}
+
+function App() {
+  const prefersReduced =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const webglOk = typeof window !== 'undefined' ? detectWebGL() : true
+
+  const [mode, setMode] = useState(() => {
+    if (typeof window === 'undefined') return 'classic'
+    if (prefersReduced || !webglOk) return 'classic'
+    // Prefer kingdom whenever WebGL works — stale "classic" in localStorage
+    // made the immersive world look "broken" / unreachable on refresh.
+    try {
+      const saved = localStorage.getItem(VIEW_KEY)
+      if (saved === 'classic') return 'classic'
+    } catch {}
+    return 'kingdom'
+  })
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(VIEW_KEY, mode)
+    } catch {}
+  }, [mode])
+
+  const toClassic = useCallback(() => setMode('classic'), [])
+  const toKingdom = useCallback(() => setMode('kingdom'), [])
+
+  if (mode === 'kingdom' && webglOk && !prefersReduced) {
+    return (
+      <Suspense
+        fallback={
+          <div className="min-h-screen flex items-center justify-center bg-[#070B16]">
+            <div className="w-10 h-10 rounded-full border-2 border-champagne/30 border-t-champagne animate-spin" />
+          </div>
+        }
+      >
+        <KingdomExperience onRequestClassic={toClassic} />
+      </Suspense>
+    )
+  }
+
+  return (
+    <ClassicApp
+      onRequestKingdom={toKingdom}
+      showKingdomCta={webglOk && !prefersReduced}
+    />
   )
 }
 

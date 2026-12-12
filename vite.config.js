@@ -6,9 +6,9 @@ export default defineConfig({
   base: '/MaiYenVy_Portfolio/',
   server: {
     port: 3000,
-    open: true,
+    open: '/MaiYenVy_Portfolio/',
     watch: {
-      ignored: ['**/components_corrupted_ignore', '**/components_corrupted']
+      ignored: ['**/components_corrupted_ignore', '**/components_corrupted', '**/src/depth']
     }
   }
 })

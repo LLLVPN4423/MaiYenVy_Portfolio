@@ -2,7 +2,12 @@
 export default {
   content: [
     "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
+    "./src/*.{js,jsx}",
+    "./src/components/**/*.{js,jsx}",
+    "./src/world/**/*.{js,jsx}",
+    "./src/content/**/*.{js,jsx}",
+    // Avoid locked/stale `src/depth` and corrupted dirs
+    "!./src/depth/**",
     "!./src/components_corrupted_ignore/**",
     "!./src/components_corrupted/**",
   ],

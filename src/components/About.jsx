@@ -5,25 +5,19 @@ import {
   RoyalSectionHeading, StorybookPage, RoyalPanel, RoyalBadge,
   CardOrnament, SparkleField, NightBackdrop, DriftingPetals,
 } from './decor/Ornaments'
+import { profile } from '../content/portfolio'
 
 const About = () => {
   const reduceMotion = useReducedMotion()
 
-  const softSkills = [
-    { name: 'Làm việc nhóm', icon: Users },
-    { name: 'Giao tiếp hiệu quả', icon: MessageCircle },
-    { name: 'Chịu áp lực cao', icon: Zap },
-  ]
+  const softIcon = [Users, MessageCircle, Zap]
+  const softSkills = profile.softSkills.map((name, i) => ({
+    name,
+    icon: softIcon[i] || Users,
+  }))
 
   // Labels only — no invented proficiency bars
-  const technicalSkills = [
-    'Tiếng Anh (VSTEP B1)',
-    'Tiếng Trung (Giao tiếp)',
-    'Canva & Photoshop',
-    'Video Edit (CapCut, Premiere)',
-    'Quay chụp sự kiện',
-    'Content đa kênh',
-  ]
+  const technicalSkills = profile.technicalSkills
 
   const reveal = {
     hidden: { opacity: 0, y: 22 },
@@ -66,34 +60,26 @@ const About = () => {
               <div className="grid lg:grid-cols-[1.45fr_0.85fr] gap-8 lg:gap-12 items-start">
                 <div className="space-y-5 text-ink/85 leading-[1.85] text-[15px] sm:text-base">
                   <p className="first-letter:font-display first-letter:text-5xl sm:first-letter:text-6xl first-letter:text-bronze first-letter:float-left first-letter:mr-3 first-letter:leading-[0.85]">
-                    Là sinh viên ngành Văn hóa học với niềm đam mê sâu sắc dành cho văn hóa ẩm thực
-                    và bếp. Am hiểu về sự tinh tế trong việc kết hợp nguyên liệu, mong muốn ứng dụng
-                    am hiểu văn hóa và sự tỉ mỉ để học hỏi, phát triển kỹ năng làm bếp trong môi
-                    trường F&amp;B chuyên nghiệp.
+                    {profile.bio[0]}
                   </p>
-                  <p>
-                    Chịu áp lực cao, nhanh nhẹn, có khả năng làm việc nhóm tốt. Đang theo học song
-                    song ngành Báo chí và Văn hóa học tại ĐH KHXH&amp;NV - ĐHQG HCM.
-                  </p>
+                  <p>{profile.bio[1]}</p>
 
                   <div className="flex flex-wrap gap-2.5 pt-1">
-                    <RoyalBadge className="!normal-case !tracking-wide !text-xs gap-2">
-                      <GraduationCap size={13} strokeWidth={1.5} />
-                      Báo chí · GPA 8.45/10
-                    </RoyalBadge>
-                    <RoyalBadge className="!normal-case !tracking-wide !text-xs gap-2">
-                      <GraduationCap size={13} strokeWidth={1.5} />
-                      Văn hóa học · GPA 8.36/10
-                    </RoyalBadge>
+                    {profile.gpa.map((g) => (
+                      <RoyalBadge key={g.label} className="!normal-case !tracking-wide !text-xs gap-2">
+                        <GraduationCap size={13} strokeWidth={1.5} />
+                        {g.label} · GPA {g.value}
+                      </RoyalBadge>
+                    ))}
                   </div>
                 </div>
 
                 <aside className="lg:border-l lg:border-champagne/30 lg:pl-10 space-y-4 pt-1">
                   <CardOrnament className="!my-0 lg:hidden" />
                   <p className="font-display italic text-2xl sm:text-[1.65rem] text-bronze/90 leading-snug">
-                    "Tỉ mỉ trong từng chi tiết, đam mê trong từng công việc"
+                    "{profile.quote}"
                   </p>
-                  <p className="font-script text-2xl text-gold-dark/75">Mai Yến Vy</p>
+                  <p className="font-script text-2xl text-gold-dark/75">{profile.name}</p>
                 </aside>
               </div>
             </div>

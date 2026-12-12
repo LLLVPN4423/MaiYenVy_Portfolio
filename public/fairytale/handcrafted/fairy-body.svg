@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 160" width="128" height="160">
+  <!-- Handcrafted PoC fairy body — champagne / blush princess palette -->
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#FFE9B0" stop-opacity="0.85"/>
+      <stop offset="55%" stop-color="#E0A8BA" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#E0A8BA" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dress" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F4E0EA"/>
+      <stop offset="100%" stop-color="#C48A9E"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF0E0"/>
+      <stop offset="100%" stop-color="#F0D4B8"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="72" r="52" fill="url(#glow)"/>
+  <!-- dress -->
+  <path d="M48 78 Q64 150 80 78 Z" fill="url(#dress)"/>
+  <path d="M50 80 Q64 120 78 80" fill="none" stroke="#E8D4A8" stroke-width="1.2" opacity="0.7"/>
+  <!-- torso -->
+  <ellipse cx="64" cy="78" rx="9" ry="14" fill="url(#skin)"/>
+  <!-- head -->
+  <circle cx="64" cy="52" r="14" fill="url(#skin)"/>
+  <!-- hair -->
+  <path d="M50 48 Q48 28 64 26 Q80 28 78 48 Q72 40 64 42 Q56 40 50 48 Z" fill="#4A3050"/>
+  <path d="M52 50 Q58 36 64 38 Q70 36 76 50" fill="#6A4870"/>
+  <!-- eyes -->
+  <circle cx="58" cy="52" r="1.6" fill="#2A2438"/>
+  <circle cx="70" cy="52" r="1.6" fill="#2A2438"/>
+  <!-- blush -->
+  <circle cx="54" cy="56" r="2.5" fill="#E0A8BA" opacity="0.45"/>
+  <circle cx="74" cy="56" r="2.5" fill="#E0A8BA" opacity="0.45"/>
+  <!-- tiara spark -->
+  <circle cx="64" cy="30" r="2.2" fill="#E8D4A8"/>
+  <circle cx="64" cy="30" r="5" fill="#E8D4A8" opacity="0.25"/>
+</svg>

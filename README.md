@@ -1,6 +1,6 @@
 # Mai Yến Vy — Portfolio
 
-Personal SPA portfolio in the **Midnight Royal · Vintage Storybook** style: cinematic intro, parchment panels, champagne frames, fireflies, and a “beanstalk” experience timeline.
+Portfolio cá nhân **Midnight Royal** với lớp trải nghiệm **Enchanted Princess Kingdom** (2.5D): thế giới liên tục, camera cinematic theo cuộn, nội dung portfolio khám phá trong môi trường — song song chế độ SPA cổ điển.
 
 **Live:** [lllvpn4423.github.io/MaiYenVy_Portfolio](https://LLLVPN4423.github.io/MaiYenVy_Portfolio/)
 
@@ -10,25 +10,20 @@ Chủ nhân: **Mai Yến Vy** — sinh viên Văn hóa học & Báo chí (ĐH KH
 
 ## Tính năng
 
-| Phần | Nội dung |
+| Lớp | Nội dung |
 |---|---|
-| **Intro** | Video cinematic (có thể bỏ qua); bloom vào trang chính |
-| **Hero** | Chân dung khung cổ điển + panel giấy mở đầu |
-| **About** | Câu chuyện, GPA badges, kỹ năng mềm / chuyên môn |
-| **Experience** | Timeline beanstalk — mỗi nấc một trải nghiệm |
-| **Portfolio** | Lọc theo danh mục, lưới ảnh, lightbox; video modal (local) |
-| **Contact** | Thư mời parchment — email / điện thoại / khu vực |
-
-Giao diện tiếng Việt · responsive · Framer Motion (tôn trọng `prefers-reduced-motion`).
+| **Vương quốc 2.5D** (mặc định khi WebGL OK) | Boot → cuộn qua lâu đài, vườn About, chú lùn/skill, cây đậu thần, tháp tóc mây, lá thư & hòm thư |
+| **Nội dung trong thế giới** | Chạm orb / khung / thú / thư → HUD chi tiết (dữ liệu thật từ `portfolio.js`) |
+| **Chế độ cổ điển** | SPA cuộn + intro video (fallback / reduced-motion / nút Cổ điển) |
 
 ---
 
 ## Công nghệ
 
 - React 18 · Vite 5 · Tailwind CSS 3
+- Three.js · React Three Fiber 8 · Drei · `@openbone/three`
 - Framer Motion · lucide-react
 - Deploy: GitHub Pages + Actions (push `main`)
-- Fonts: EB Garamond · Great Vibes · Source Sans 3
 
 ---
 
@@ -36,7 +31,7 @@ Giao diện tiếng Việt · responsive · Framer Motion (tôn trọng `prefers
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
+npm run dev      # http://localhost:3000/MaiYenVy_Portfolio/
 npm run build
 npm run preview
 ```
@@ -47,20 +42,17 @@ npm run preview
 
 ## Cập nhật nội dung
 
-Nội dung nằm trong các mảng/constants trong component (không có CMS):
+Nguồn sự thật dùng chung: [`src/content/portfolio.js`](src/content/portfolio.js) (kingdom HUD + About / Experience / Contact cổ điển).
 
 | Muốn sửa | File |
 |---|---|
-| Tên, quote, CTA | `src/components/Hero.jsx` |
-| Bio, kỹ năng | `src/components/About.jsx` |
-| Kinh nghiệm | `src/components/Experience.jsx` |
-| Dự án / ảnh | `src/components/Portfolio.jsx` (+ file ảnh ở `public/`) |
-| Liên hệ | `src/components/Contact.jsx` |
+| Bio, GPA, kỹ năng, kinh nghiệm, liên hệ | `src/content/portfolio.js` |
+| Dự án / ảnh đầy đủ (cổ điển) | `src/components/Portfolio.jsx` (+ `public/`) |
+| Camera / chương hành trình | `src/world/path.js` |
+| Act / layer 2.5D | `src/world/life/acts.jsx` · `backdrops.jsx` |
 | Intro video | `public/midnight-royal-intro-desktop.mp4` |
 
-**Ảnh portfolio:** đặt file phẳng trong `public/`, rồi tham chiếu theo pattern raw GitHub trong `Portfolio.jsx` / `About.jsx`.
-
-**Không commit** thư mục lớn gitignored: `public/media/`, `public/videos/` (video danh mục “Quay dựng” hiện 404 trên Pages).
+**Không commit** thư mục lớn gitignored: `public/media/`, `public/videos/`.
 
 ---
 
@@ -68,38 +60,32 @@ Nội dung nằm trong các mảng/constants trong component (không có CMS):
 
 ```
 MaiYenVy_Portfolio/
-├── public/                 # ảnh deployable + intro MP4
+├── public/fairytale/handcrafted/
 ├── src/
-│   ├── components/
-│   │   ├── Intro.jsx
-│   │   ├── Hero.jsx · About.jsx · Experience.jsx
-│   │   ├── Portfolio.jsx · Contact.jsx · Navbar.jsx
-│   │   └── decor/Ornaments.jsx
-│   ├── App.jsx · main.jsx · index.css
-├── .github/workflows/deploy.yml
-├── PROJECT_CONTEXT.md      # bộ nhớ dự án cho agent
-├── AGENTS.md
-└── docs/project-intelligence/
+│   ├── content/portfolio.js
+│   ├── world/                 # 2.5D kingdom
+│   ├── components/            # classic SPA
+│   ├── App.jsx
+├── PROJECT_CONTEXT.md
+└── AGENTS.md
 ```
 
 ---
 
 ## Deploy
 
-Push / merge vào `main` → workflow **Deploy to GitHub Pages** chạy tự động.
-
 ```bash
 git push origin main
 ```
 
-Sau khi Actions xanh, hard-refresh trang live. Để xem lại intro: xóa `sessionStorage` key `midnight-intro-seen-v2`.
+Sau khi Actions xanh, hard-refresh trang live. Chi tiết ADR / CHANGE: `PROJECT_CONTEXT.md`.
 
 ---
 
 ## Ghi chú
 
-- Một số item thiết kế vẫn là minh họa Unsplash (badge **Minh họa**).
-- Chi tiết kiến trúc / nợ kỹ thuật: `PROJECT_CONTEXT.md` và `docs/project-intelligence/`.
+- Một số item thiết kế cổ điển vẫn có minh họa Unsplash (badge **Minh họa**).
+- Chi tiết kiến trúc: `PROJECT_CONTEXT.md` và `docs/project-intelligence/` · research 2.5D: `docs/research/`.
 
 ## Credits
 
