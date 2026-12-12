@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="55%" r="40%">
+      <stop offset="0%" stop-color="#FFE9B0" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#FFE9B0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="200" cy="220" rx="90" ry="110" fill="url(#glow)"/>
+  <path d="M155 320v-95q45-70 90 0v95H155z" fill="#FFE9B0" opacity="0.35"/>
+  <path d="M40 340h60l-10-40-40 10z" fill="#1A3028" opacity="0.7"/>
+  <path d="M300 345h55l5-35-45-5z" fill="#1A3028" opacity="0.65"/>
+  <circle cx="120" cy="100" r="3" fill="#E8D4A8" opacity="0.8"/>
+  <circle cx="280" cy="80" r="2.5" fill="#E0A8BA" opacity="0.75"/>
+</svg>

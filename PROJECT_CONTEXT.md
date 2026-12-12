@@ -4,7 +4,7 @@
 >
 > Detailed audit evidence lives in `docs/project-intelligence/` (14 documents). This file summarizes verified state and tracks change history — it intentionally does not duplicate those docs.
 >
-> **Last verified:** 2026-12-08 · **Last context update:** 2026-12-08 (README + GitHub repo description)
+> **Last verified:** 2026-12-13 · **Last context update:** 2026-12-13 (CHANGE-035 cinematic 2.5D upgrade phases 0–7 — branch `dev/enchanted-kingdom`, not pushed)
 
 ---
 
@@ -14,13 +14,13 @@
 |---|---|
 | Project name | `portfolio-website` (repo: `MaiYenVy_Portfolio`) |
 | Purpose | Personal portfolio SPA for **Mai Yến Vy**, Communications / Cultural Studies student (ĐH KHXH&NV – ĐHQG TP.HCM) |
-| Product description | Vietnamese-language single-page site: Hero → About → Experience timeline → Portfolio (filterable grid, lightbox, video modal) → Contact. Static content only — no backend, DB, auth, or forms. |
+| Product description | Enchanted Princess Kingdom (Mythos NEXUS-style continuous 3D journey) + classic Midnight Royal SPA fallback. Static content only — no backend/DB/auth/forms. |
 | Target audience | Recruiters, professors, collaborators, event organizers |
-| Main technologies | React 18, Vite 5, Tailwind CSS 3, Framer Motion 11, lucide-react, GitHub Pages + Actions |
-| Repository structure | Flat Vite project: `index.html`, `src/` (7 files), `public/` (media), configs at root, `docs/` |
-| Production URL | `https://LLLVPN4423.github.io/MaiYenVy_Portfolio/` (inferred from repo name + Pages workflow; not fetched this session) |
+| Main technologies | React 18, Vite 5, Tailwind CSS 3, Framer Motion 11, Three.js + R3F 8 + drei, lucide-react, GitHub Pages + Actions |
+| Repository structure | Flat Vite project: `index.html`, `src/` (components + `world/` + `content/`), `public/` (media), configs at root, `docs/` |
+| Production URL | `https://LLLVPN4423.github.io/MaiYenVy_Portfolio/` |
 | Deployment platform | GitHub Pages via `.github/workflows/deploy.yml` |
-| Development stage | Functional MVP deployed; content partially real, partially placeholder |
+| Development stage | Living 2.5D cinematic kingdom on `dev/enchanted-kingdom` (CHANGE-031); production `main` remains classic Midnight Royal |
 
 ## B. SYSTEM ARCHITECTURE
 
@@ -33,10 +33,14 @@ graph TD
     ACT[GitHub Actions] -->|push to main| GP
 ```
 
-- **Entry chain:** `index.html` → `src/main.jsx` (StrictMode) → `src/App.jsx` → eager `Navbar` + 5 lazy sections, each in its own `Suspense`.
-- **Routing:** none. Anchor links only (`#home #about #experience #portfolio #contact` — all ids verified present). Smooth scroll via CSS.
-- **State:** local `useState` only. No router/state library. Portfolio owns filter/page/modal state.
-- **Styling:** Tailwind utilities + midnight/royal palette; fonts: EB Garamond (display), Great Vibes (script), Source Sans 3 (body) — all Vietnamese-capable. `src/index.css` materials + glass/kingdom atmosphere.
+- **Entry chain:** `index.html` → `src/main.jsx` → `src/App.jsx` → default **KingdomExperience** (Mythos NEXUS continuous world) OR classic scroll SPA.
+- **Kingdom (NEXUS + living 2.5D):** one R3F scene; Mythos wheel/touch/keys drive camera (`path.js`). Atmosphere plates + independent life layers (`src/world/life/*`): fairies/fireworks/clouds, dwarfs/animals/smoke, procedural growing vine beanstalk, horse leg-cycle carriage, flying letters/mailbox. Picks → `InWorldDetail` with real `portfolio.js` content.
+- **Content:** shared `src/content/portfolio.js` feeds kingdom HUD + classic About/Experience/Contact.
+- **Fallback:** `prefers-reduced-motion` / WebGL fail / “Cổ điển” → Intro+Navbar+sections. Mode in `localStorage['portfolio-view-mode-v2']`.
+- **Legacy unused:** `KingdomApp.jsx` / `ContentChamber.jsx` / `KingdomScene.jsx` / `regions.jsx` (low-poly acts) — superseded by plates; `src/depth/` removed.
+- **Routing:** none — kingdom uses progress; classic uses anchors.
+- **State:** local `useState` only.
+- **Styling:** Tailwind midnight/royal + R3F 2.5D illustrated plates (fairytale art direction, not film IP copies).
 - **Asset management — CRITICAL:** Images are NOT bundled. All thumbnails/full images/portrait are fetched at runtime from `https://raw.githubusercontent.com/LLLVPN4423/MaiYenVy_Portfolio/main/public/<flat-filename>`. The 18 photos exist as flat files at `public/` root specifically so these URLs resolve; duplicates also exist under `public/media-selected/`. `public/media/` (~1.1 GB, 300 files) and `public/videos/` (~1.3 GB) are **gitignored** — local-only.
 - **Build:** `vite build` copies ALL of `public/` → `dist/` (2.5 GB locally → ~3m36s build). CI never sees untracked dirs.
 - **Deploy:** push/PR-merge to `main` (or manual `workflow_dispatch`/`repository_dispatch`) → `npm ci` → `npm run build` → redundant root-image copy step → `actions/deploy-pages`.
@@ -59,6 +63,11 @@ graph TD
 | Video intro | COMPLETE | Deployable `public/midnight-royal-intro-desktop.mp4`; bloom + auto handoff; 10s load timeout → error UI (no spinner hang). No dedicated 9:16 mobile cut | 2026-11-05 |
 | Portfolio section UI | COMPLETE | Midnight Royal Vintage Storybook plates: soft-frame + filigree, manuscript captions, chapter ribbon filters, storybook lightbox | 2026-11-05 |
 | Contact info | COMPLETE | Royal letter panel; mailto/tel/address verified channels only | 2026-11-05 |
+| Mythos NEXUS kingdom | COMPLETE (local branch) | Continuous world + wheel camera path + in-world HUD; princess identity | 2026-12-12 |
+| 2.5D illustrated plates | COMPLETE (local branch) | Fairytale JPG plates as atmosphere behind life layers | 2026-12-12 |
+| Living act animation layers | COMPLETE (local branch) | `src/world/life/` actors + procedural beanstalk; portfolio wired into picks | 2026-12-12 |
+| 2.5D scroll vignettes | REMOVED | Wrong DirectionStage-style approach deleted (`src/depth/`) | 2026-12-12 |
+| Orbit + ContentChamber | SUPERSEDED | Legacy files remain unused on disk | 2026-12-12 |
 | Social links | NOT IMPLEMENTED | Placeholder `yourprofile` links REMOVED (were fake); re-add only with real URLs | 2026-11-05 |
 | Creator/design portfolio items | PARTIAL | Still Unsplash mockups, now badged "Minh họa" | 2026-11-05 |
 | SEO/meta | PARTIAL | Title fixed, favicon + description added; no OG/Twitter tags | 2026-11-05 |
@@ -68,16 +77,16 @@ graph TD
 
 ## D. CURRENT PROJECT STATE
 
-- **Git branch:** `main` (only branch; tracks `origin/main`)
-- **HEAD commit:** see latest CHANGE entry (site redesign + ambient night life)
-- **Working tree:** expect clean after CHANGE-018 push
-- **Latest completed phase:** New intro video + Midnight Editorial Manuscript elevation + deploy (CHANGE-021)
-- **Implementation state:** Elevated Midnight Royal storybook — brand-first Hero, About without portrait, quieter nav/contact, refined filters/buttons, new intro MP4, ambient fireflies/spirits
+- **Git branch:** `dev/enchanted-kingdom` (local; production remains `origin/main`)
+- **HEAD commit:** same as origin/main until first kingdom commit is approved
+- **Working tree:** uncommitted CHANGE-032 research + PoC (on CHANGE-028–031)
+- **Latest completed phase:** Tooling research + handcrafted layered fairy PoC (CHANGE-032)
+- **Implementation state:** Research docs + skill; living kingdom retained; AI plates marked TEMP in provenance
 - **Known bugs:** portfolio video modal 404 in production (TD-02); mock items badged "Minh họa" (TD-10)
-- **Outstanding issues:** see Section H (TD-01…TD-17; TD-08/09/11 resolved; TD-16 resolved via CHANGE-019)
-- **Blockers:** TD-02 for portfolio videos
-- **Last successful validation:** `npm run build` PASS (vite 5.4.21, 1835 modules, ~3m22s)
-- **Next recommended task:** hard-refresh Pages after Actions; verify new intro (session key `midnight-intro-seen-v2`)
+- **Outstanding issues:** replace AI plates with painted layers; OpenBone skeletal PoC pending art parts; GPU actor budget
+- **Blockers:** TD-02; owner approval for commit/push and optional OpenBone MCP Cursor config
+- **Last successful validation:** OpenBone MCP smoke test PASS; research facts checked via npm/docs. Full rebuild not re-run this change (CHANGE-031 build previously PASS).
+- **Next recommended task:** owner read research doc → compare PoC fairy → approve OpenBone + painted pipeline
 
 ## E. TECHNICAL CONVENTIONS
 
@@ -101,16 +110,23 @@ Verified from source:
 |---|---|---|
 | `index.html` | Shell, fonts, title (has `[brackets]` bug) | Yes — `lang`, fonts, title |
 | `src/main.jsx` | Mount root | Rarely |
-| `src/App.jsx` | Layout + lazy-loading + footer | Yes — Suspense boundaries |
+| `src/App.jsx` | Mode switch: KingdomExperience vs classic SPA | Yes — Suspense / mode key |
+| `src/content/portfolio.js` | Shared verified profile/experiences/contact/featured | **Content edits start here** |
+| `src/world/KingdomExperience.jsx` | NEXUS host: scroll rail, boot, HUD, Canvas | Yes — interaction core |
+| `src/world/CameraPath.jsx` / `path.js` | Scroll→camera keyframes + interact bands | Yes — journey feel |
+| `src/world/KingdomWorld.jsx` | Continuous scene graph + in-world picks | Medium |
+| `src/world/InWorldDetail.jsx` | Thin detail HUD | Low |
+| `src/world/meshes.jsx` | Procedural fairytale landmarks | Medium — visual |
+| `src/world/KingdomApp.jsx` etc. | Legacy orbit+chamber (unused) | Do not remount without ADR |
 | `src/index.css` | Tailwind directives, base typography, scrollbar | Styling changes |
 | `tailwind.config.js` | Palette + content globs (excludes corrupted dirs) | Yes — missing glob = unstyled classes |
 | `vite.config.js` | `base` path, dev port, watch ignores | **YES — `base` is load-bearing for Pages** |
-| `src/components/Navbar.jsx` | Nav + mobile menu | Low risk |
-| `src/components/Hero.jsx` | Hero copy | Content only |
-| `src/components/About.jsx` | Bio/skills + portrait raw URL | Yes — image URL pattern |
-| `src/components/Experience.jsx` | Timeline data | Content only |
-| `src/components/Portfolio.jsx` | Filters, pagination, modals, hooks, ALL project data + image URL templates | **Highest-risk file — media architecture lives here** |
-| `src/components/Contact.jsx` | Contact config incl. placeholder socials | Content only |
+| `src/components/Navbar.jsx` | Nav + mobile menu (classic) | Low risk |
+| `src/components/Hero.jsx` | Classic hero | Content |
+| `src/components/About.jsx` | Bio/skills from content module | Content |
+| `src/components/Experience.jsx` | Timeline from content module | Content |
+| `src/components/Portfolio.jsx` | Filters, pagination, modals, ALL project data + image URL templates | **Highest-risk file — media architecture lives here** |
+| `src/components/Contact.jsx` | Contact from content module | Content |
 | `.github/workflows/deploy.yml` | Pages pipeline | Yes — verify deploy after edits |
 | `.gitignore` | Controls what media reaches git/CI | Yes — determines deployable assets |
 | `public/` root images | Canonical images for raw GitHub URLs | Do not rename/move without updating all URL references |
@@ -128,6 +144,9 @@ Untracked local-only dirs (`src_backup/`, `src_new/` empty, `components_corrupte
 | ADR-004 | project start | Styling | Tailwind utility-first + custom palette tokens | Rapid styling, small bundle | CSS modules/styled-components | Consistent look; palette centralized in config |
 | ADR-005 | 2026-07-27 | Media curation | Only 18 "selected" images committed (~84 MB); full archive stays local/gitignored | GitHub repo size practicality | Commit everything | Raw URLs only cover selected set; videos undeployable |
 | ADR-006 | 2026-08-25 | Content expansion | Experience section as vertical timeline component | Showcase work history | Merge into About | New section + nav item added |
+| ADR-007 | 2026-12-12 | Misread “2.5” / Mythos as DimensionStage vignettes | Primary UX = classic scroll + per-section ScrollStage | Seemed to match Lý Thanh Lợi 2.5D site layer | Continuous NEXUS `/3d` world | **REVERSED by ADR-008** — vignettes removed |
+| ADR-008 | 2026-12-12 | Owner clarified MYTHOS NEXUS = immersive continuous world (`/3d`), not DimensionStage plates; rejected scroll SPA+plates and landmark→panel | Primary = `KingdomExperience`: one world, scroll-driven camera path, in-world HUD; classic SPA fallback only | Real Mythos NEXUS interaction philosophy + princess art | Keep vignettes; free-roam WASD; ContentChamber overlays | Branch `dev/enchanted-kingdom`; production `main` untouched until approve |
+| ADR-009 | 2026-12-12 | Owner rejected low-poly primitive landmarks; demanded cinematic 2.5D illustrated fairytale | Major landmarks = illustrated depth plates (`plates.jsx` + `public/fairytale/`); selective 3D only for orbs/particles/atmosphere; Mythos path unchanged | Polished princess-film look + NEXUS interaction | Keep procedural mesh castles/trees as primary art | CHANGE-030; `regions.jsx` unused |
 
 ## H. KNOWN ISSUES AND TECHNICAL DEBT
 
@@ -157,16 +176,16 @@ Active issues (mirrors `docs/project-intelligence/TECHNICAL_DEBT.md`; remove onl
 
 **Completed:** initial build, GitHub Pages deploy, media migration to raw-URL strategy, Experience section, full audit docs.
 
-**Current:** none in progress.
+**Current:** CHANGE-035 cinematic 2.5D upgrade implemented — await owner browser QA; no commit/push.
 
 **Pending (priority order — detail in `docs/project-intelligence/ROADMAP.md`):**
 
-- **P0:** TD-02 video fix · TD-09 social links · TD-10 mock content · TD-08 title
-- **P1:** TD-01 media reorg (sub-minute builds) · TD-04 same-origin images · error boundary (part of TD-15) · TD-14 workflow cleanup
-- **P2:** modal a11y · "Tất cả" UX · OG/favicon · experience ordering
-- **P3:** lint/format/tests · dead-dir cleanup · README refresh · dedupe generators · SHA-pin Actions
+- **P0:** Owner QA of kingdom journey · TD-02 video fix · real social URLs · TD-10 mock content
+- **P1:** TD-01 media reorg · TD-04 same-origin images · error boundary · delete legacy KingdomApp/ContentChamber · Portfolio still dual-source vs content module
+- **P2:** modal a11y · "Tất cả" UX · OG tags · experience ordering
+- **P3:** lint/format/tests · dead-dir cleanup · dedupe generators · SHA-pin Actions
 
-**Blocked:** none. Owner input needed for: real social URLs, video hosting preference, consent re: published phone/address.
+**Blocked:** none. Owner input needed for: commit/merge of kingdom branch, real social URLs, video hosting.
 
 ## J. AGENT CHANGE HISTORY
 
@@ -291,6 +310,131 @@ Active issues (mirrors `docs/project-intelligence/TECHNICAL_DEBT.md`; remove onl
 - **Reason:** Owner screenshot showed solid gold→pink gradient before playback; reported long hang after video.
 - **Validation:** code inspection.
 - **Remaining issues:** post-end freeze could still occur via timer cleanup bug (fixed in CHANGE-011).
+
+### CHANGE-035 — 2026-12-13
+- **Agent/IDE:** Cursor (Composer / Auto)
+- **Task:** Implement cinematic 2.5D Fairytale Kingdom upgrade plan (phases 0–7)
+- **Type:** Feature / Visual / Architecture
+- **Status:** COMPLETED locally — NOT committed/pushed
+- **Stack:** `@openbone/three` + OpenBone MCP config; LayerPlane/ParallaxGroup/SoftVignette; BirdFlap SpriteAnimator; handcrafted SVG per act; threejs-animation + threejs-shaders skills
+- **Content:** soft-skills orb; experience platforms; project thumbnails; contact email/phone/area
+- **Validation:** full act walk 01→06 no WebGL error after GPU budget (tight StoryStage near, max 3 skill frames, SVG vine, CSS vignette). Contact/mailbox screenshot OK.
+- **Note:** `FAIRY_OBONE` null until owner provides `.obone`; BirdFlap helper kept for later; TEMP SVG replaceable by Krita PNG at same paths
+
+### CHANGE-034 — 2026-12-13
+- **Agent/IDE:** Cursor (Composer / Auto)
+- **Task:** Research repos / MCP / skills for cinematic 2.5D fairytale upgrade (full portfolio.js facts)
+- **Type:** Research / Docs
+- **Status:** COMPLETED locally — NOT committed/pushed
+- **Deliverable:** `docs/research/CINEMATIC_25D_UPGRADE_RESEARCH.md`; skill pointer updated in `.cursor/skills/enchanted-fairytale/SKILL.md`
+- **Picks:** OpenBone MCP+Three (P0), r3f-mcp / threejs-devtools (P1 scene QA), Rigby2D→spritesheets (P2); skills `cloudai-x/threejs-animation` + `threejs-shaders`; reject Blender/threepilot/Pixi/Spine as primary
+- **Refs:** GalaxyIgor depth-parallax, portfolio-room hotspots, cinematic-portofilo layer extract, NEXUS camera pattern only
+- **Validation:** skills.sh queries verified; OpenBone/Rigby2D docs verified; no new deps installed this change
+
+### CHANGE-033 — 2026-12-13
+- **Agent/IDE:** Cursor (Composer / Auto)
+- **Task:** Remove AI gen backgrounds; rebuild story beats from portfolio + owner Vietnamese brief
+- **Type:** Narrative / Visual / Architecture
+- **Status:** COMPLETED locally — NOT committed/pushed
+- **Story:** Opening castle reveal+fireworks+gate zoom+fairies → About garden pedestal+animals → Skills dwarfs carry skill frames → Beanstalk+clouds+experiences → Rapunzel tower+golden flower+projects → gather-into-letter+mailbox contact
+- **Files:** `life/backdrops.jsx` (new), rewritten `life/acts.jsx`, `path.js`, `KingdomExperience.jsx` (no AI plate preload/boot), `portfolio.js` chapters, ASSET_PROVENANCE retired AI plates
+- **Content:** All HUD picks from `portfolio.js` only
+- **Validation:** boot + opening castle verified in browser; GPU budget trimmed (lights/fireworks/dpr) after WebGL context loss on fast scroll. Full act walk QA still for owner.
+- **Remaining:** art polish (hand-paint upgrade), OpenBone later
+
+### CHANGE-032 — 2026-12-13
+- **Agent/IDE:** Cursor (Composer / Auto)
+- **Task:** Research open-source animation tools, MCP, skills, asset pipeline; anti-AI-wallpaper policy; PoC layered fairy
+- **Type:** Research / Tooling / PoC
+- **Status:** COMPLETED locally on `dev/enchanted-kingdom` — NOT committed/pushed
+- **Deliverables:** `docs/research/FAIRYTALE_TOOLING_RESEARCH.md`, `docs/research/ASSET_PROVENANCE.md`, `.cursor/skills/enchanted-fairytale/SKILL.md`, PoC `public/fairytale/handcrafted/*.svg` + `src/world/life/poc/LayeredFairy.jsx` (opening act)
+- **Verified:** `@openbone/three` / `@openbone/mcp` on npm MIT 0.4.20; MCP process starts; IceBones npm 404 (rejected); Bone 2D MIT but Spine runtime license caveat; drei SpriteAnimator/Svg already available; Theatre.js optional later; GSAP rejected for kingdom 3D
+- **Recommendation:** Keep Mythos path; replace AI plates with hand-painted layers; OpenBone for skeletal heroes after painted parts; no broad install yet
+- **Validation:** MCP smoke test PASS; research links checked; PoC wired (browser QA of SVG fairy pending owner). No commit/push.
+- **Remaining issues:** castle layered paint; OpenBone in-scene PoC; owner MCP approve
+
+### CHANGE-031 — 2026-12-12
+- **Agent/IDE:** Cursor (Composer / Auto)
+- **Task:** CRITICAL — living cinematic fairytale world (not static illustrated wallpapers)
+- **Type:** Architecture / Animation / Content
+- **Status:** COMPLETED locally on `dev/enchanted-kingdom` — NOT committed/pushed
+- **ADR:** ADR-009 continued; audit in `src/world/life/AUDIT.md`
+- **Files created:** `src/world/life/canvasArt.js`, `actors.jsx`, `acts.jsx`, `LivingBeanstalk.jsx`, `AUDIT.md`
+- **Files rewritten:** `KingdomWorld.jsx` (compose living acts), `atmosphere.jsx` (launch→explode fireworks + flash), `InWorldDetail.jsx` (richer portfolio/contact), `path.js` (beanstalk camera), `KingdomExperience.jsx` (boot copy)
+- **Behavior:** Independent animated layers — fairies+wings+trails, drifting clouds, twinkle stars, window glow, dwarfs activities, birds/rabbits/deer, chimney smoke, procedural growing vine + leaf unfold + experience platforms, horse leg cycles + carriage wheels + lantern sway, flying letters + mailbox open. Real `portfolio.js` content on character/orb picks (bio, GPA, skills, experiences, project thumbs, mailto/tel).
+- **Reason:** Owner: parallax+sparkles on flat plates ≠ living animated world; portfolio must remain discoverable
+- **Validation:** `npm run build` PASS (2452 modules, ~3m44s; KingdomExperience ~878 kB / 238 kB gzip). Browser QA of acts 01–04 with living overlays. No automated tests/lint.
+- **Remaining issues:** hand-painted transparent character sheets would raise cohesion; watch WebGL memory on low-end GPUs; owner QA; no commit/push
+
+### CHANGE-030 — 2026-12-12
+- **Agent/IDE:** Cursor (Composer / Auto)
+- **Task:** MAJOR art-direction correction — Three.js 2.5D cinematic illustrated plates (not low-poly landmarks)
+- **Type:** Architecture / Visual / Feature
+- **Status:** COMPLETED locally on `dev/enchanted-kingdom` — NOT committed/pushed
+- **ADR:** continues ADR-008 (Mythos NEXUS interaction); supersedes CHANGE-029 low-poly region visuals
+- **Files created:** `src/world/plates.jsx`; `public/fairytale/act-*.jpg` + `act-fg-frame.png` (alpha hole)
+- **Files rewritten:** `KingdomWorld.jsx` (ActStage plates), `path.js` (ACT_Z corridor), `atmosphere.jsx` (mood only), `KingdomExperience.jsx` (cinematic boot + texture preload)
+- **Deps:** `@react-three/postprocessing@2.16.7` added (composer tried then removed from scene — caused transparent canvas); plates use unlit `meshBasicMaterial`
+- **World:** Illustrated acts — castle / woodland / skills / growing beanstalk / carriage / mailbox; hot-orbs → HUD; beanstalk scale tied to Experience band
+- **Fixes:** checkerboard from JPEG “fake alpha” frame plate; EffectComposer alpha wipe; SoftHorizon dark bands covering plates
+- **Reason:** Owner rejected low-poly prototype look; required 2.5D cinematic fairytale + Mythos interaction
+- **Validation:** `npm run build` PASS (vite 5.4.21, 2448 modules, ~3m50s; KingdomExperience ~854 kB / 232 kB gzip). Browser QA: all 6 acts render illustrated plates. No automated tests/lint.
+- **Remaining issues:** optional re-enable PNG frame; richer midground plates; further cinematic camera polish; owner QA; no commit/push
+
+### CHANGE-029 — 2026-12-12
+- **Agent/IDE:** Cursor (Composer / Auto)
+- **Task:** Fairytale cinematic world redesign (creative direction) — linear journey + richer regions
+- **Type:** Visual / Narrative / Feature
+- **Status:** SUPERSEDED visually by CHANGE-030 (low-poly regions → illustrated plates); architecture retained
+- **Files created/rewritten:** `src/world/atmosphere.jsx`, `regions.jsx`; rewritten `path.js`, `KingdomWorld.jsx`; updated `KingdomExperience.jsx`, `content/portfolio.js`, PROJECT_CONTEXT
+- **World acts:** Castle fireworks opening → Dwarfs woodland (About) → Animal skills glade → Growing beanstalk (Experience) → Midnight carriage road (Projects) → Mailbox garden (Contact) + Rapunzel tower / roses / pearl lagoon accents
+- **Interaction:** Mythos-style wheel/scroll camera path retained; beanstalk growth tied to Experience band; in-world picks → HUD
+- **Reason:** Owner: current low-poly diorama ≠ princess film opening / coherent fairytale storytelling
+- **Validation:** `npm run build` PASS (vite 5.4.21, 2448 modules, ~3m50s; KingdomExperience ~867 kB / 235 kB gzip). No automated tests/lint.
+- **Remaining issues:** superseded by CHANGE-030 plate engine
+
+### CHANGE-028 — 2026-12-12
+- **Agent/IDE:** Cursor (Composer / Auto)
+- **Task:** Correct direction to MYTHOS NEXUS continuous kingdom (princess fairytale) — not scroll vignettes
+- **Type:** Architecture / Feature / Visual
+- **Status:** SUPERSEDED visually by CHANGE-029 (architecture retained); completed locally on `dev/enchanted-kingdom` — NOT committed/pushed (owner approval required)
+- **ADR:** ADR-008 (reverses ADR-007)
+- **Reference:** `LyThanhLoi_Porfolio/public/3d/index.html` (scroll-progress camera path + in-world picks)
+- **Files created:** `src/content/portfolio.js`, `src/world/KingdomExperience.jsx`, `CameraPath.jsx`, `KingdomWorld.jsx`, `InWorldDetail.jsx`, `path.js`
+- **Files modified:** `App.jsx` (kingdom default + classic fallback), `meshes.jsx`, `landmarks.js`, About/Experience/Contact (content module), `README.md`, `PROJECT_CONTEXT.md`
+- **Removed:** `src/depth/` (ScrollStage vignettes)
+- **Left unused:** `KingdomApp.jsx`, `ContentChamber.jsx`, `KingdomScene.jsx` (orbit+overlay legacy)
+- **UX:** boot → scroll through one world → chapter HUD → raycast beans/plates/tower/letter → thin detail sheet
+- **Reason:** Owner: NEXUS interaction philosophy + cohesive princess world; rejected presentation SPA and hotspot→panel
+- **Validation:** `npm run build` PASS (vite 5.4.21, 2447 modules, ~3m54s; KingdomExperience ~856 kB / 232 kB gzip). No automated tests/lint. Browser QA pending owner. Locked empty `src/depth/` dir may remain on disk (ACL); tailwind content globs avoid scanning it.
+- **Remaining issues:** owner QA; TD-02/TD-10; Portfolio.jsx still owns full project list separately; do not push until approved.
+
+### CHANGE-027 — 2026-12-12
+- **Agent/IDE:** Cursor (Composer / Auto)
+- **Task:** Pivot from free-roam kingdom to Mythos-style 2.5D scroll interaction (keep princess concept)
+- **Type:** Architecture / Feature / Visual
+- **Status:** SUPERSEDED by CHANGE-028 / ADR-008 (wrong Mythos surface — DimensionStage not NEXUS `/3d`)
+- **ADR:** ADR-007 (reversed)
+- **Files created:** `src/depth/ScrollStage.jsx`, `src/depth/scenes.jsx` (later deleted in CHANGE-028)
+- **Files modified:** `src/App.jsx`, section components, `README.md`, `PROJECT_CONTEXT.md`
+- **Reason:** Misread owner “2.5” note as DimensionStage vignettes
+- **Validation:** `npm run build` PASS at the time; approach rejected by owner clarification
+- **Remaining issues:** n/a — replaced by CHANGE-028
+
+### CHANGE-026 — 2026-12-12
+- **Agent/IDE:** Cursor (Composer)
+- **Task:** Transform into Enchanted Princess Kingdom (interactive 3D) — preserve real content
+- **Type:** Architecture / Feature / Visual
+- **Status:** SUPERSEDED for primary UX by CHANGE-027 (roam demoted; files retained on disk)
+- **Stack added:** `three@0.170`, `@react-three/fiber@8.17` (React 18), `@react-three/drei@9.117`
+- **Files created:** `src/world/landmarks.js`, `meshes.jsx`, `KingdomScene.jsx`, `KingdomApp.jsx`, `ContentChamber.jsx`
+- **Files modified:** `src/App.jsx` (kingdom default + classic fallback), `package.json` / lockfile, `PROJECT_CONTEXT.md`
+- **World map:** Home=Castle, About=Moon Tower, Experience=Beanstalk (golden beans = experience nodes), Portfolio=Pumpkin carriage + gallery, Contact=Letter pavilion; forest + cottage + lanterns + intro fireworks
+- **Content integrity:** chambers lazy-load existing Hero/About/Experience/Portfolio/Contact — no invented bio/GPA/projects
+- **A11y / perf:** skip intro; reduced-motion → classic; WebGL fail → classic; dpr capped; kingdom code-split
+- **Reason:** Owner TRANS brief — immersive explorable fairytale kingdom (MYTHOS-like ambition), not themed CSS only
+- **Validation:** `npm run build` PASS (~3m39s). Browser QA pending owner.
+- **Remaining issues:** polish LOD/mobile touch; optional GLTF assets later; TD-02/TD-10 unchanged; do not push until approved.
 
 ### CHANGE-025 — 2026-12-08
 - **Agent/IDE:** Cursor (Composer)
@@ -458,12 +602,12 @@ Active issues (mirrors `docs/project-intelligence/TECHNICAL_DEBT.md`; remove onl
 
 ## K. SESSION HANDOVER
 
-- **Previous agent was working on:** Intro smooth bloom + auto-handoff + Portfolio vintage storybook (CHANGE-011).
-- **Completed:** scale-based bloom; phase-effect handoff (no timer wipe); Portfolio plates/lightbox restyle.
-- **Unfinished:** owner visual QA; TD-16 before deploy.
-- **Blockers:** owner approval before push.
-- **Context for next agent:** clear `sessionStorage['midnight-intro-seen']` to replay. Bloom lead 2.8s; immersion 450ms; fade 900ms. Never clear phase timers from the overflow effect. Soft-frame = padding band only. Do NOT push without owner ask.
-- **Exact recommended next action:** hard refresh → watch full intro (no Skip) → confirm smooth bloom + auto enter site → review Portfolio cards.
+- **Previous agent was working on:** CHANGE-032 fairytale tooling research on `dev/enchanted-kingdom`.
+- **Completed:** Research report + provenance + project skill; OpenBone MCP smoke test; LayeredFairy SVG PoC in opening; AI plates marked TEMP.
+- **Unfinished:** owner decision; painted environment layers; OpenBone character PoC; commit/push not done.
+- **Blockers:** owner approval before commit/push; optional approve Cursor MCP for `@openbone/mcp`.
+- **Context for next agent:** Read `docs/research/FAIRYTALE_TOOLING_RESEARCH.md` first. Do not install competing skeletal stacks. Prefer OpenBone + handcrafted layers over AI JPGs.
+- **Exact recommended next action:** Review research → compare PoC fairy vs canvas fairies in opening → if approved, paint layered fairy/dwarf parts and trial `@openbone/three`.
 
 ---
 

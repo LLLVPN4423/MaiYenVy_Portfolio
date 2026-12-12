@@ -1,34 +1,29 @@
 # Mai Yến Vy — Portfolio
 
-Portfolio cá nhân SPA theo phong cách **Midnight Royal · Vintage Storybook**: intro điện ảnh, giấy parchment, khung vàng champagne, đom đóm, và timeline “cây đậu thần”.
+Portfolio cá nhân **Midnight Royal** với lớp trải nghiệm **Enchanted Princess Kingdom** theo mô hình tương tác **MYTHOS NEXUS**: một thế giới 3D liên tục, camera cinematic theo cuộn, nội dung portfolio khám phá trong môi trường (không phải website cuộn gắn vài cảnh 3D rời).
 
-**Live:** [https://LLLVPN4423.github.io/MaiYenVy_Portfolio/](https://LLLVPN4423.github.io/MaiYenVy_Portfolio/)
+**Live (production):** [https://LLLVPN4423.github.io/MaiYenVy_Portfolio/](https://LLLVPN4423.github.io/MaiYenVy_Portfolio/) — hiện vẫn là Midnight Royal cổ điển trên `main` cho đến khi owner duyệt merge.
 
 Chủ nhân: **Mai Yến Vy** — sinh viên Văn hóa học & Báo chí (ĐH KHXH&NV – ĐHQG TP.HCM).
 
 ---
 
-## Tính năng
+## Tính năng (nhánh `dev/enchanted-kingdom`)
 
-| Phần | Nội dung |
+| Lớp | Nội dung |
 |---|---|
-| **Intro** | Video cinematic (có thể bỏ qua); bloom vào trang chính |
-| **Hero** | Chân dung khung cổ điển + panel giấy mở đầu |
-| **About** | Câu chuyện, GPA badges, kỹ năng mềm / chuyên môn |
-| **Experience** | Timeline beanstalk — mỗi nấc một trải nghiệm |
-| **Portfolio** | Lọc theo danh mục, lưới ảnh, lightbox; video modal (local) |
-| **Contact** | Thư mời parchment — email / điện thoại / khu vực |
-
-Giao diện tiếng Việt · responsive · Framer Motion (tôn trọng `prefers-reduced-motion`).
+| **Vương quốc 3D** (mặc định) | Boot → cuộn dẫn camera qua lâu đài, rừng/nhà lùn, tháp, cây đậu thần, xe bí ngô, điện thư |
+| **Nội dung trong thế giới** | Chạm hạt vàng / khung ảnh / tháp / thư → HUD chi tiết (dữ liệu thật) |
+| **Chế độ cổ điển** | SPA cuộn + intro video (fallback / reduced-motion / nút Cổ điển) |
 
 ---
 
 ## Công nghệ
 
 - React 18 · Vite 5 · Tailwind CSS 3
+- Three.js · React Three Fiber 8 · Drei
 - Framer Motion · lucide-react
 - Deploy: GitHub Pages + Actions (push `main`)
-- Fonts: EB Garamond · Great Vibes · Source Sans 3
 
 ---
 
@@ -47,20 +42,17 @@ npm run preview
 
 ## Cập nhật nội dung
 
-Nội dung nằm trong các mảng/constants trong component (không có CMS):
+Nguồn sự thật dùng chung: [`src/content/portfolio.js`](src/content/portfolio.js) (kingdom HUD + About / Experience / Contact cổ điển).
 
 | Muốn sửa | File |
 |---|---|
-| Tên, quote, CTA | `src/components/Hero.jsx` |
-| Bio, kỹ năng | `src/components/About.jsx` |
-| Kinh nghiệm | `src/components/Experience.jsx` |
-| Dự án / ảnh | `src/components/Portfolio.jsx` (+ file ảnh ở `public/`) |
-| Liên hệ | `src/components/Contact.jsx` |
+| Bio, GPA, kỹ năng, kinh nghiệm, liên hệ | `src/content/portfolio.js` |
+| Dự án / ảnh đầy đủ (cổ điển) | `src/components/Portfolio.jsx` (+ `public/`) |
+| Camera / chương hành trình | `src/world/path.js` |
+| Mesh thế giới | `src/world/meshes.jsx` · `KingdomWorld.jsx` |
 | Intro video | `public/midnight-royal-intro-desktop.mp4` |
 
-**Ảnh portfolio:** đặt file phẳng trong `public/`, rồi tham chiếu theo pattern raw GitHub trong `Portfolio.jsx` / `About.jsx`.
-
-**Không commit** thư mục lớn gitignored: `public/media/`, `public/videos/` (video danh mục “Quay dựng” hiện 404 trên Pages).
+**Không commit** thư mục lớn gitignored: `public/media/`, `public/videos/`.
 
 ---
 
@@ -68,39 +60,23 @@ Nội dung nằm trong các mảng/constants trong component (không có CMS):
 
 ```
 MaiYenVy_Portfolio/
-├── public/                 # ảnh deployable + intro MP4
+├── public/
 ├── src/
-│   ├── components/
-│   │   ├── Intro.jsx
-│   │   ├── Hero.jsx · About.jsx · Experience.jsx
-│   │   ├── Portfolio.jsx · Contact.jsx · Navbar.jsx
-│   │   └── decor/Ornaments.jsx
+│   ├── content/portfolio.js   # dữ liệu thật dùng chung
+│   ├── world/                 # Mythos NEXUS-style kingdom
+│   │   ├── KingdomExperience.jsx · KingdomWorld.jsx
+│   │   ├── CameraPath.jsx · path.js · InWorldDetail.jsx
+│   │   └── meshes.jsx · landmarks.js
+│   ├── components/            # classic SPA fallback
 │   ├── App.jsx · main.jsx · index.css
-├── .github/workflows/deploy.yml
-├── PROJECT_CONTEXT.md      # bộ nhớ dự án cho agent
-├── AGENTS.md
-└── docs/project-intelligence/
+├── PROJECT_CONTEXT.md
+└── AGENTS.md
 ```
 
 ---
 
 ## Deploy
 
-Push / merge vào `main` → workflow **Deploy to GitHub Pages** chạy tự động.
+Chỉ khi owner duyệt: merge vào `main` → Actions → Pages.
 
-```bash
-git push origin main
-```
-
-Sau khi Actions xanh, hard-refresh trang live. Để xem lại intro: xóa `sessionStorage` key `midnight-intro-seen-v2`.
-
----
-
-## Ghi chú
-
-- Một số item thiết kế vẫn là minh họa Unsplash (badge **Minh họa**).
-- Chi tiết kiến trúc / nợ kỹ thuật: `PROJECT_CONTEXT.md` và `docs/project-intelligence/`.
-
-## License
-
-MIT — dùng cho mục đích cá nhân / portfolio.
+Chi tiết ADR / CHANGE: xem `PROJECT_CONTEXT.md`.

@@ -2,17 +2,10 @@ import React from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Mail, Phone, MapPin, Send, Feather } from 'lucide-react'
 import { RoyalSectionHeading, RoyalLetter, RoyalButton, CardOrnament, SparkleField, NightBackdrop } from './decor/Ornaments'
+import { contact as config } from '../content/portfolio'
 
 const Contact = () => {
   const reduceMotion = useReducedMotion()
-
-  // Primary channels only — area-level location (no full street on the page)
-  const config = {
-    email: 'vymai7336@gmail.com',
-    phone: '(+84) 766 976 223',
-    phoneHref: 'tel:+84766976223',
-    area: 'Dĩ An, Bình Dương',
-  }
 
   const channels = [
     { icon: Mail, label: 'Email', value: config.email, href: `mailto:${config.email}` },
@@ -52,8 +45,7 @@ const Contact = () => {
                 rất vui được kết nối
               </p>
               <p className="text-ink/75 leading-relaxed mb-8 max-w-lg text-[15px]">
-                Dù là một dự án mới, một câu chuyện cần kể, hay đơn giản là một cuộc trò chuyện —
-                tôi luôn sẵn lòng lắng nghe.
+                {config.letter}
               </p>
 
               <ul className="space-y-0 border-t border-champagne/25">

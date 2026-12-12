@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="none">
+  <path d="M220 280h200v220H220z" fill="#2A3458"/>
+  <path d="M180 240h90v260H180z" fill="#3A4568"/>
+  <path d="M370 210h80v290h-80z" fill="#3A4568"/>
+  <path d="M430 250h70v250h-70z" fill="#2E3858"/>
+  <path d="M185 240l45-70 45 70H185z" fill="#C48A9E"/>
+  <path d="M285 270l55-85 55 85H285z" fill="#C48A9E"/>
+  <path d="M375 210l40-62 40 62H375z" fill="#C48A9E"/>
+  <path d="M440 250l35-52 35 52H440z" fill="#C48A9E"/>
+  <rect x="230" y="320" width="14" height="22" fill="#FFE9B0" opacity="0.9"/>
+  <rect x="270" y="350" width="14" height="22" fill="#FFE9B0" opacity="0.85"/>
+  <rect x="310" y="310" width="14" height="22" fill="#FFE9B0" opacity="0.9"/>
+  <rect x="390" y="290" width="12" height="20" fill="#FFE9B0" opacity="0.85"/>
+  <rect x="420" y="340" width="12" height="20" fill="#FFE9B0" opacity="0.8"/>
+  <rect x="200" y="300" width="12" height="18" fill="#FFE9B0" opacity="0.75"/>
+  <rect x="205" y="380" width="12" height="18" fill="#FFE9B0" opacity="0.7"/>
+  <path d="M280 500v-90q32-50 64 0v90H280z" fill="#0E101C"/>
+  <rect x="218" y="278" width="204" height="224" fill="none" stroke="#E8D4A8" stroke-width="4" opacity="0.55"/>
+</svg>
