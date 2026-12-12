@@ -1,19 +1,19 @@
 # Mai Yến Vy — Portfolio
 
-Portfolio cá nhân **Midnight Royal** với lớp trải nghiệm **Enchanted Princess Kingdom** theo mô hình tương tác **MYTHOS NEXUS**: một thế giới 3D liên tục, camera cinematic theo cuộn, nội dung portfolio khám phá trong môi trường (không phải website cuộn gắn vài cảnh 3D rời).
+Portfolio cá nhân **Midnight Royal** với lớp trải nghiệm **Enchanted Princess Kingdom** (2.5D): thế giới liên tục, camera cinematic theo cuộn, nội dung portfolio khám phá trong môi trường — song song chế độ SPA cổ điển.
 
-**Live (production):** [https://LLLVPN4423.github.io/MaiYenVy_Portfolio/](https://LLLVPN4423.github.io/MaiYenVy_Portfolio/) — hiện vẫn là Midnight Royal cổ điển trên `main` cho đến khi owner duyệt merge.
+**Live:** [lllvpn4423.github.io/MaiYenVy_Portfolio](https://LLLVPN4423.github.io/MaiYenVy_Portfolio/)
 
 Chủ nhân: **Mai Yến Vy** — sinh viên Văn hóa học & Báo chí (ĐH KHXH&NV – ĐHQG TP.HCM).
 
 ---
 
-## Tính năng (nhánh `dev/enchanted-kingdom`)
+## Tính năng
 
 | Lớp | Nội dung |
 |---|---|
-| **Vương quốc 3D** (mặc định) | Boot → cuộn dẫn camera qua lâu đài, rừng/nhà lùn, tháp, cây đậu thần, xe bí ngô, điện thư |
-| **Nội dung trong thế giới** | Chạm hạt vàng / khung ảnh / tháp / thư → HUD chi tiết (dữ liệu thật) |
+| **Vương quốc 2.5D** (mặc định khi WebGL OK) | Boot → cuộn qua lâu đài, vườn About, chú lùn/skill, cây đậu thần, tháp tóc mây, lá thư & hòm thư |
+| **Nội dung trong thế giới** | Chạm orb / khung / thú / thư → HUD chi tiết (dữ liệu thật từ `portfolio.js`) |
 | **Chế độ cổ điển** | SPA cuộn + intro video (fallback / reduced-motion / nút Cổ điển) |
 
 ---
@@ -21,7 +21,7 @@ Chủ nhân: **Mai Yến Vy** — sinh viên Văn hóa học & Báo chí (ĐH KH
 ## Công nghệ
 
 - React 18 · Vite 5 · Tailwind CSS 3
-- Three.js · React Three Fiber 8 · Drei
+- Three.js · React Three Fiber 8 · Drei · `@openbone/three`
 - Framer Motion · lucide-react
 - Deploy: GitHub Pages + Actions (push `main`)
 
@@ -31,7 +31,7 @@ Chủ nhân: **Mai Yến Vy** — sinh viên Văn hóa học & Báo chí (ĐH KH
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
+npm run dev      # http://localhost:3000/MaiYenVy_Portfolio/
 npm run build
 npm run preview
 ```
@@ -49,7 +49,7 @@ Nguồn sự thật dùng chung: [`src/content/portfolio.js`](src/content/portfo
 | Bio, GPA, kỹ năng, kinh nghiệm, liên hệ | `src/content/portfolio.js` |
 | Dự án / ảnh đầy đủ (cổ điển) | `src/components/Portfolio.jsx` (+ `public/`) |
 | Camera / chương hành trình | `src/world/path.js` |
-| Mesh thế giới | `src/world/meshes.jsx` · `KingdomWorld.jsx` |
+| Act / layer 2.5D | `src/world/life/acts.jsx` · `backdrops.jsx` |
 | Intro video | `public/midnight-royal-intro-desktop.mp4` |
 
 **Không commit** thư mục lớn gitignored: `public/media/`, `public/videos/`.
@@ -60,15 +60,12 @@ Nguồn sự thật dùng chung: [`src/content/portfolio.js`](src/content/portfo
 
 ```
 MaiYenVy_Portfolio/
-├── public/
+├── public/fairytale/handcrafted/
 ├── src/
-│   ├── content/portfolio.js   # dữ liệu thật dùng chung
-│   ├── world/                 # Mythos NEXUS-style kingdom
-│   │   ├── KingdomExperience.jsx · KingdomWorld.jsx
-│   │   ├── CameraPath.jsx · path.js · InWorldDetail.jsx
-│   │   └── meshes.jsx · landmarks.js
-│   ├── components/            # classic SPA fallback
-│   ├── App.jsx · main.jsx · index.css
+│   ├── content/portfolio.js
+│   ├── world/                 # 2.5D kingdom
+│   ├── components/            # classic SPA
+│   ├── App.jsx
 ├── PROJECT_CONTEXT.md
 └── AGENTS.md
 ```
@@ -77,6 +74,23 @@ MaiYenVy_Portfolio/
 
 ## Deploy
 
-Chỉ khi owner duyệt: merge vào `main` → Actions → Pages.
+```bash
+git push origin main
+```
 
-Chi tiết ADR / CHANGE: xem `PROJECT_CONTEXT.md`.
+Sau khi Actions xanh, hard-refresh trang live. Chi tiết ADR / CHANGE: `PROJECT_CONTEXT.md`.
+
+---
+
+## Ghi chú
+
+- Một số item thiết kế cổ điển vẫn có minh họa Unsplash (badge **Minh họa**).
+- Chi tiết kiến trúc: `PROJECT_CONTEXT.md` và `docs/project-intelligence/` · research 2.5D: `docs/research/`.
+
+## Credits
+
+Thiết kế & triển khai bởi **[Ly Thanh Loi](https://ly-thanh-loi-porfolio.vercel.app/)** · [Digital Archive (GitHub)](https://github.com/LLLVPN4423/LyThanhLoi_Porfolio)
+
+## License
+
+MIT — dùng cho mục đích cá nhân / portfolio.
