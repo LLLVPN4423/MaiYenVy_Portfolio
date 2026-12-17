@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="140" viewBox="0 0 220 140">
+<defs><linearGradient id="ftail" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#C85A26" stop-opacity="1"/><stop offset="1" stop-color="#F29A52" stop-opacity="1"/></linearGradient></defs>
+
+<path d="M204 114 C160 134 88 132 48 102 C22 82 18 56 38 44 C68 30 110 60 150 80 C174 92 192 98 204 104Z" fill="url(#ftail)"/>
+<path d="M48 102 C22 82 18 56 38 44 C52 40 66 50 72 64 C60 70 54 86 48 102Z" fill="#FFF3E6"/>
+<path d="M190 104 C150 96 110 80 70 56" stroke="#FFC890" stroke-width="3" fill="none" opacity="0.6"/>
+</svg>

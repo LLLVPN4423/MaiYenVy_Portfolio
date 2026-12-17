@@ -1,14 +1,13 @@
-import React, { Component, Suspense } from 'react'
-import { KingdomSky } from './atmosphere'
+import React, { Component, memo, Suspense, useEffect, useState } from 'react'
 import {
-  CastleAct,
-  WoodlandAct,
-  SkillsAct,
-  BeanstalkAct,
-  CarriageAct,
-  MailboxAct,
-} from './life/acts'
-import { ACT_Z } from './path'
+  BeanstalkShot,
+  CarriageShot,
+  CastleShot,
+  MailboxShot,
+  SkillsShot,
+  WoodlandShot,
+} from './film/scenes'
+import { SHOT_ORDER, SHOTS, shotFor, shotIndex, shotLocal } from './film/shots'
 
 class SoftBoundary extends Component {
   constructor(props) {
@@ -19,7 +18,7 @@ class SoftBoundary extends Component {
     return { failed: true }
   }
   componentDidCatch(err) {
-    console.warn('[KingdomWorld] act failed:', this.props.name, err)
+    console.warn('[KingdomWorld] shot failed:', this.props.name, err)
   }
   render() {
     if (this.state.failed) {
@@ -35,49 +34,61 @@ class SoftBoundary extends Component {
 }
 
 /**
- * Living cinematic kingdom — Mythos NEXUS path + independently animated life layers.
- * Background plates = atmosphere only; characters/objects animate on their own.
+ * Which film sets should hold GPU textures: the current one, plus the neighbour the
+ * visitor is heading towards once they are within the last/first 22% of a chapter.
+ * Returns a string so React only re-renders the world when the window changes.
  */
-export default function KingdomWorld({ progress, onSelectDetail }) {
+export function mountKey(progress) {
+  const cur = shotIndex(progress)
+  const t = shotLocal(shotFor(progress), progress)
+  let near = -1
+  if (t > 0.7 && cur < SHOT_ORDER.length - 1) near = cur + 1
+  else if (t < 0.22 && cur > 0) near = cur - 1
+  return `${cur}:${near}`
+}
+
+/**
+ * Six paper-theatre film sets (one per chapter). Rendering is keyed on `mount`
+ * (see mountKey), not on scroll progress — scenes animate from the shared film clock.
+ */
+function KingdomWorld({ mount, onSelectDetail, skillIndex, onPick }) {
+  const [cur, near] = mount.split(':').map(Number)
+  // Mounted sets. Sets that are no longer wanted are released at once; a new current
+  // set mounts after a short dwell (a chapter flicked past in a fast scroll never
+  // uploads), and the neighbour is warmed only once the visitor has settled.
+  const [active, setActive] = useState(() => [cur])
+  useEffect(() => {
+    const wanted = (i) => i === cur || i === near
+    setActive((a) => (a.every(wanted) ? a : a.filter(wanted)))
+    const timers = []
+    const add = (i, ms) =>
+      timers.push(setTimeout(() => setActive((a) => (a.includes(i) ? a : [...a, i])), ms))
+    add(cur, 140)
+    if (near >= 0) add(near, 600)
+    return () => timers.forEach(clearTimeout)
+  }, [cur, near])
+  const visible = (i) => active.includes(i)
+
+  const shots = {
+    opening: <CastleShot />,
+    woodland: <WoodlandShot onSelect={onSelectDetail} />,
+    skills: <SkillsShot selected={skillIndex} onPick={onPick} />,
+    experience: <BeanstalkShot onPick={onPick} />,
+    portfolio: <CarriageShot />,
+    contact: <MailboxShot />,
+  }
   return (
     <>
-      <KingdomSky fireworks={false} progress={progress} />
-
-      <SoftBoundary name="castle" fallbackPos={[0, 1, ACT_Z.opening]}>
-        <Suspense fallback={null}>
-          <CastleAct progress={progress} onSelect={onSelectDetail} />
-        </Suspense>
-      </SoftBoundary>
-
-      <SoftBoundary name="woodland" fallbackPos={[0, 1, ACT_Z.woodland]}>
-        <Suspense fallback={null}>
-          <WoodlandAct progress={progress} onSelect={onSelectDetail} />
-        </Suspense>
-      </SoftBoundary>
-
-      <SoftBoundary name="skills" fallbackPos={[0, 1, ACT_Z.skills]}>
-        <Suspense fallback={null}>
-          <SkillsAct progress={progress} onSelect={onSelectDetail} />
-        </Suspense>
-      </SoftBoundary>
-
-      <SoftBoundary name="beanstalk" fallbackPos={[0, 2, ACT_Z.experience]}>
-        <Suspense fallback={null}>
-          <BeanstalkAct progress={progress} onSelect={onSelectDetail} />
-        </Suspense>
-      </SoftBoundary>
-
-      <SoftBoundary name="carriage" fallbackPos={[0, 1, ACT_Z.portfolio]}>
-        <Suspense fallback={null}>
-          <CarriageAct progress={progress} onSelect={onSelectDetail} />
-        </Suspense>
-      </SoftBoundary>
-
-      <SoftBoundary name="mailbox" fallbackPos={[0, 1, ACT_Z.contact]}>
-        <Suspense fallback={null}>
-          <MailboxAct progress={progress} onSelect={onSelectDetail} />
-        </Suspense>
-      </SoftBoundary>
+      <color attach="background" args={['#070B16']} />
+      {SHOT_ORDER.map((id, i) =>
+        visible(i) ? (
+          <SoftBoundary key={id} name={id} fallbackPos={[0, 0, SHOTS[id].anchorZ]}>
+            <Suspense fallback={null}>{shots[id]}</Suspense>
+          </SoftBoundary>
+        ) : null
+      )}
     </>
   )
 }
+
+export default memo(KingdomWorld)

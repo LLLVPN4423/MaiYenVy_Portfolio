@@ -41,3 +41,6 @@ public/videos/
 !public/*.PNG
 !public/*.mp4
 !public/*.MP4
+
+# film art generator previews (scripts/film-art/generate.mjs)
+public/fairytale/film/_preview-*.html

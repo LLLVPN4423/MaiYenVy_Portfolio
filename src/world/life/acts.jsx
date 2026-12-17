@@ -1,7 +1,13 @@
 import React, { Suspense, useMemo, useState } from 'react'
 import { HotOrb } from '../plates'
 import { INTERACT_BANDS, ACT_Z, beanstalkGrowth } from '../path'
-import { profile, experiences, featuredProjects, contact } from '../../content/portfolio'
+import {
+  profile,
+  experiences,
+  featuredProjects,
+  contact,
+  skillCreatures,
+} from '../../content/portfolio'
 import LivingBeanstalk from './LivingBeanstalk'
 import {
   Fairy,
@@ -10,9 +16,10 @@ import {
   Bird,
   Rabbit,
   Deer,
-  Dwarf,
   MagicalLetter,
   LivingMailbox,
+  PumpkinCarriage,
+  SmokePuff,
 } from './actors'
 import { FireworksShow } from '../atmosphere'
 import LayeredFairy from './poc/LayeredFairy'
@@ -20,10 +27,8 @@ import OpenBoneActor from './OpenBoneActor'
 import {
   StoryStage,
   RoyalCastle,
-  RapunzelTower,
   StoryPedestal,
   ProjectionCard,
-  SkillFrame,
   CloudBank,
   GatherIntoLetter,
   GardenLayers,
@@ -44,30 +49,25 @@ function localT(progress, band) {
 }
 
 /**
- * 01 — Disney-style opening: layered castle, fireworks, zoom to gate, fairies.
+ * 01 — Royal Castle opening film: establish → fireworks → dolly gate → fairies.
+ * Content via fairy / title plate — no floating orb clutter.
  */
 export function CastleAct({ progress, onSelect }) {
   const t = localT(progress, INTERACT_BANDS.opening)
   const focus = bandFocus(progress, INTERACT_BANDS.opening)
-  const reveal = Math.min(1, t * 2.2)
-  const gateOpen = Math.max(0, (t - 0.45) / 0.55)
-  const stars = useMemo(
-    () =>
-      Array.from({ length: 10 }, (_, i) => [
-        -6 + (i % 5) * 2.8,
-        2.8 + (i % 3) * 1.2,
-        -1 - (i % 2) * 0.6,
-        i * 0.7,
-      ]),
-    []
-  )
+  // Establish shot already shows castle; dolly deepen + gate later.
+  const reveal = Math.min(1, Math.max(0.35, t / 0.28))
+  const gateOpen = Math.max(0, (t - 0.42) / 0.55)
+  const showFireworks = focus && t > 0.08 && t < 0.7
+  const showFairies = t > 0.28
 
   const introDetail = {
     kind: 'about',
-    eyebrow: 'Mở đầu',
+    eyebrow: 'Đêm khai màn',
     title: profile.name,
     subtitle: `${profile.role} · ${profile.school}`,
-    body: [profile.quote, profile.heroQuote],
+    body: [profile.quote, profile.heroQuote, ...profile.bio],
+    tags: profile.gpa.map((g) => `${g.label}: ${g.value}`),
   }
 
   return (
@@ -78,66 +78,51 @@ export function CastleAct({ progress, onSelect }) {
       sky="night"
       particleLight="#FFE9B0"
     >
-      {focus && t < 0.7 && <FireworksShow />}
-      <DriftingCloud position={[-5, 4.8, -4]} speed={0.1} span={14} scale={1.1} />
-      <DriftingCloud position={[4, 5.2, -5]} speed={0.07} span={12} scale={0.85} />
-      {stars.map(([x, y, z, ph], i) => (
-        <TwinkleStar key={i} position={[x, y, z]} phase={ph} />
-      ))}
+      {showFireworks && <FireworksShow />}
+      <DriftingCloud position={[-5.5, 4.6, -5]} speed={0.08} span={14} scale={1.15} />
+      <DriftingCloud position={[5, 5.0, -6]} speed={0.06} span={12} scale={0.9} />
+      <TwinkleStar position={[-4, 3.8, -2]} phase={0} />
+      <TwinkleStar position={[3.5, 4.2, -1.5]} phase={1.1} />
+      <TwinkleStar position={[0.5, 5.0, -3]} phase={2.2} />
 
       <Suspense fallback={null}>
         <RoyalCastle reveal={reveal} gateOpen={gateOpen} />
       </Suspense>
 
-      <Suspense fallback={null}>
-        {FAIRY_OBONE ? (
-          <OpenBoneActor
-            src={FAIRY_OBONE}
-            position={[0, 1.4, 1.8]}
-            scale={0.012}
-            onSelect={onSelect}
-            detail={introDetail}
-          />
-        ) : (
-          <LayeredFairy
-            center={[0, 1.2 + gateOpen * 0.8, 1.8]}
-            radius={1.2 + (1 - gateOpen) * 2}
-            speed={0.55}
-            phase={0}
-            scale={0.9 + gateOpen * 0.35}
-            onSelect={onSelect}
-            detail={introDetail}
-          />
-        )}
-      </Suspense>
-      <Fairy center={[1.4, 2.4, 1.6]} radius={1.5} speed={0.6} phase={1.5} scale={0.55} />
-      <Fairy center={[-1.1, 2.6, 1.4]} radius={1.3} speed={0.75} phase={2.4} scale={0.45} />
-
-      {gateOpen > 0.35 && (
-        <HotOrb
-          position={[0, -2.2, 2.4]}
-          color="#E8D4A8"
-          scale={0.4}
-          onSelect={onSelect}
-          detail={{
-            kind: 'about',
-            eyebrow: 'Cổng lâu đài',
-            title: profile.name,
-            subtitle: `${profile.role} · ${profile.school}`,
-            body: [profile.quote, profile.heroQuote, ...profile.bio],
-            tags: profile.gpa.map((g) => `${g.label}: ${g.value}`),
-          }}
-        />
+      {showFairies && (
+        <Suspense fallback={null}>
+          {FAIRY_OBONE ? (
+            <OpenBoneActor
+              src={FAIRY_OBONE}
+              position={[0, 1.3, 1.9]}
+              scale={0.012}
+              onSelect={onSelect}
+              detail={introDetail}
+            />
+          ) : (
+            <LayeredFairy
+              center={[0, 1.15 + gateOpen * 0.7, 1.9]}
+              radius={1.0 + (1 - gateOpen) * 1.6}
+              speed={0.5}
+              phase={0}
+              scale={0.85 + gateOpen * 0.3}
+              onSelect={onSelect}
+              detail={introDetail}
+            />
+          )}
+          <Fairy center={[1.5, 2.3, 1.5]} radius={1.3} speed={0.55} phase={1.4} scale={0.5} />
+        </Suspense>
       )}
     </StoryStage>
   )
 }
 
 /**
- * 02 — About garden: animals + projection pedestal (bio / GPA / soft skills).
+ * 02 — Snow White enchanted woodland: cottage clearing + living About storybook.
  */
 export function WoodlandAct({ progress, onSelect }) {
   const focus = bandFocus(progress, INTERACT_BANDS.about)
+  const t = localT(progress, INTERACT_BANDS.about)
   const cards = useMemo(
     () => [
       {
@@ -145,7 +130,7 @@ export function WoodlandAct({ progress, onSelect }) {
         lines: [profile.role, profile.school, profile.quote],
         detail: {
           kind: 'about',
-          eyebrow: 'Vườn About',
+          eyebrow: 'Rừng Bạch Tuyết · About',
           title: profile.name,
           subtitle: `${profile.role} · ${profile.school}`,
           body: [profile.quote, profile.heroQuote, ...profile.bio],
@@ -177,9 +162,7 @@ export function WoodlandAct({ progress, onSelect }) {
     ],
     []
   )
-  const cardIndex = focus
-    ? Math.min(cards.length - 1, Math.floor(localT(progress, INTERACT_BANDS.about) * cards.length))
-    : 0
+  const cardIndex = focus ? Math.min(cards.length - 1, Math.floor(t * cards.length)) : 0
   const card = cards[cardIndex]
 
   return (
@@ -192,26 +175,52 @@ export function WoodlandAct({ progress, onSelect }) {
     >
       <Suspense fallback={null}>
         <GardenLayers />
+        <LayerPlane
+          url={`${HC}about/cottage.svg`}
+          position={[0.35, 0.55, -0.6]}
+          size={[5.8, 4.35]}
+          opacity={0.96}
+          renderOrder={1}
+        />
       </Suspense>
-      <StoryPedestal>
-        <ProjectionCard title={card.title} lines={card.lines} onSelect={onSelect} detail={card.detail} />
-      </StoryPedestal>
 
-      <Deer position={[-3.2, -1.8, 1.2]} onSelect={onSelect} detail={cards[0].detail} />
-      <Deer position={[3.0, -1.9, 1.0]} onSelect={onSelect} detail={cards[1].detail} />
-      <Rabbit position={[-1.8, -2.3, 2.2]} hopPhase={0} onSelect={onSelect} detail={cards[2].detail} />
-      <Bird pathCenter={[0, 2.6, 1]} radius={3.5} speed={0.45} phase={0} />
+      <SmokePuff position={[2.05, 2.05, -0.35]} />
+
+      {/* Storybook sits clear of cottage mass — readable About path */}
+      <group position={[-2.35, 0.15, 1.55]} scale={0.86}>
+        <StoryPedestal>
+          <ProjectionCard title={card.title} lines={card.lines} onSelect={onSelect} detail={card.detail} />
+        </StoryPedestal>
+      </group>
+
+      <Deer position={[-3.6, -1.85, 1.2]} onSelect={onSelect} detail={cards[0].detail} />
+      <Rabbit position={[1.8, -2.2, 2.0]} hopPhase={0} onSelect={onSelect} detail={cards[2].detail} />
+      <Rabbit position={[3.1, -2.35, 1.7]} hopPhase={1.4} onSelect={onSelect} detail={cards[1].detail} />
+      <Bird pathCenter={[0.2, 2.4, 0.9]} radius={2.8} speed={0.4} phase={0} />
+      <DriftingCloud position={[2.5, 3.8, -2.5]} speed={0.07} span={9} scale={0.75} />
     </StoryStage>
   )
 }
 
 /**
- * 03 — Skills: dwarfs carry skill frames (technicalSkills) + soft-skills orb.
+ * 03 — Magical Animal Kingdom: creatures ↔ verified technical skills (+ soft storybook).
  */
 export function SkillsAct({ progress, onSelect }) {
   const t = localT(progress, INTERACT_BANDS.skills)
-  const skills = profile.technicalSkills
-  const march = Math.min(1, t * 1.4)
+  const focus = bandFocus(progress, INTERACT_BANDS.skills)
+  const reveal = Math.min(1, t * 1.35)
+  const activeIdx = Math.min(
+    skillCreatures.length - 1,
+    Math.floor(Math.max(0, t) * skillCreatures.length)
+  )
+  const active = skillCreatures[activeIdx]
+  const activeDetail = {
+    kind: 'skills',
+    eyebrow: `${active.animal} · Kỹ năng`,
+    title: active.skill,
+    body: [active.blurb, 'Tên kỹ năng lấy từ hồ sơ gốc — không bịa metric.'],
+    tags: [active.skill, ...profile.softSkills.slice(0, 1)],
+  }
 
   return (
     <StoryStage
@@ -223,74 +232,72 @@ export function SkillsAct({ progress, onSelect }) {
     >
       <Suspense fallback={null}>
         <LayerPlane
-          url={`${HC}skills/dwarf.svg`}
-          position={[-4.2, -1.6, 1.2]}
-          size={[1.4, 1.75]}
-          opacity={0.9}
+          url={`${HC}about/trees.svg`}
+          position={[0, 1.4, -3.2]}
+          size={[14, 9]}
+          opacity={0.55}
+          renderOrder={0}
         />
       </Suspense>
-      {skills
-        .map((skill, i) => ({ skill, i }))
-        .filter(({ i }) => march > (i / Math.max(skills.length - 1, 1)) * 0.7)
-        .slice(-3)
-        .map(({ skill, i }) => {
-          const x = -5.5 + march * (2.2 + i * 1.55)
-          const detail = {
-            kind: 'skills',
-            eyebrow: 'Khung kỹ năng · Dwarf',
-            title: skill,
-            body: [
-              'Kỹ năng chuyên môn từ hồ sơ gốc.',
-              i < 2 ? 'Nhóm ngôn ngữ' : i < 4 ? 'Thiết kế & dựng phim' : 'Sản xuất nội dung',
-            ],
-            tags: [skill],
-          }
-          return (
-            <group key={skill}>
-              <Dwarf
-                variant={i}
-                activity="walk"
-                position={[x - 0.15, -2.25, 2.0]}
-                onSelect={onSelect}
-                detail={detail}
-              />
-              <SkillFrame
-                label={skill}
-                position={[x + 0.55, -1.35, 2.15]}
-                lift={Math.sin(i + march * 4) * 0.05}
-                onSelect={onSelect}
-                detail={detail}
-              />
-            </group>
-          )
-        })}
+      <DriftingCloud position={[-3, 3.5, -2]} speed={0.06} span={10} scale={0.7} />
 
-      <HotOrb
-        position={[-2.2, -3.0, 2.5]}
-        color="#A8C8F0"
-        scale={0.38}
-        onSelect={onSelect}
-        detail={{
+      {focus && (
+        <group position={[0.1, 0.55, 1.5]} scale={0.88}>
+          <StoryPedestal>
+            <ProjectionCard
+              title={active.skill}
+              lines={[active.animal, active.blurb]}
+              onSelect={onSelect}
+              detail={activeDetail}
+            />
+          </StoryPedestal>
+        </group>
+      )}
+
+      {skillCreatures.map((c, i) => {
+        if (reveal < (i + 0.12) / skillCreatures.length) return null
+        const x = -4.0 + i * 1.5
+        const detail = {
           kind: 'skills',
-          eyebrow: 'Technical skills',
-          title: 'Năng lực chuyên môn',
-          body: ['Tổng hợp kỹ thuật từ portfolio gốc.'],
-          tags: [...skills],
-        }}
-      />
-      <HotOrb
-        position={[2.2, -3.0, 2.5]}
-        color="#E0A8BA"
-        scale={0.38}
-        onSelect={onSelect}
-        detail={{
-          kind: 'skills',
-          eyebrow: 'Soft skills',
-          title: 'Phẩm chất mềm',
-          body: [profile.heroQuote],
-          tags: [...profile.softSkills],
-        }}
-      />
+          eyebrow: `${c.animal} · Kỹ năng`,
+          title: c.skill,
+          body: [c.blurb, 'Tên kỹ năng lấy từ hồ sơ gốc — không bịa metric.'],
+          tags: [c.skill],
+        }
+        if (i % 3 === 0) {
+          return <Deer key={c.id} position={[x, -1.85, 1.6]} onSelect={onSelect} detail={detail} />
+        }
+        if (i % 3 === 1) {
+          return (
+            <Rabbit key={c.id} position={[x, -2.25, 1.9]} hopPhase={i} onSelect={onSelect} detail={detail} />
+          )
+        }
+        return (
+          <Bird
+            key={c.id}
+            pathCenter={[x, 1.6, 1.2]}
+            radius={0.85}
+            speed={0.5}
+            phase={i}
+          />
+        )
+      })}
+
+      {focus && (
+        <group position={[2.6, -2.4, 2.2]}>
+          <Rabbit
+            hopPhase={2.2}
+            onSelect={onSelect}
+            detail={{
+              kind: 'skills',
+              eyebrow: 'Soft skills',
+              title: 'Phẩm chất mềm',
+              body: [profile.heroQuote],
+              tags: [...profile.softSkills],
+            }}
+          />
+        </group>
+      )}
     </StoryStage>
   )
 }
@@ -338,7 +345,7 @@ export function BeanstalkAct({ progress, onSelect }) {
 }
 
 /**
- * 05 — Rapunzel tower + golden flower + featured projects.
+ * 05 — Cinderella midnight carriage (verified projects only — no Rapunzel tower).
  */
 export function CarriageAct({ progress, onSelect }) {
   const t = localT(progress, INTERACT_BANDS.portfolio)
@@ -349,39 +356,44 @@ export function CarriageAct({ progress, onSelect }) {
       progress={progress}
       band={INTERACT_BANDS.portfolio}
       worldPosition={[0, 0, ACT_Z.portfolio]}
-      sky="tower"
+      sky="night"
       particleLight="#FFE9B0"
     >
       <Suspense fallback={null}>
-        <RapunzelTower bloom={0.6 + t * 0.5} />
+        <LayerPlane
+          url={`${HC}portfolio/carriage-road.svg`}
+          position={[0, 1.1, -4]}
+          size={[16, 9]}
+          opacity={0.92}
+          renderOrder={0}
+        />
       </Suspense>
-      <TwinkleStar position={[-3, 4, -1]} phase={0} />
-      <TwinkleStar position={[1, 5, -2]} phase={1.2} />
-      <DriftingCloud position={[-2, 4.5, -3]} speed={0.09} span={11} />
+      <TwinkleStar position={[-3.5, 3.8, -1]} phase={0} />
+      <TwinkleStar position={[2.8, 4.2, -2]} phase={1.4} />
+      <DriftingCloud position={[-2, 3.6, -3]} speed={0.08} span={11} scale={0.85} />
 
-      <HotOrb
-        position={[-2.4, -2.0, 2.2]}
-        color="#FFE9B0"
-        scale={0.45}
+      <PumpkinCarriage
+        position={[-3.2, -1.55, 1.6]}
+        localProgress={t}
         onSelect={onSelect}
         detail={{
           kind: 'project',
-          eyebrow: 'Hoa vàng · Projects',
-          title: 'Bộ dự án nổi bật',
-          body: ['Chạm orb quanh tháp để xem từng dự án (ảnh + mô tả từ portfolio gốc).'],
+          eyebrow: 'Xe bí ngô · Projects',
+          title: 'Hành trình dự án',
+          body: ['Dự án thật từ hồ sơ — không gồm mock TikTok/Instagram/Unsplash design.'],
           tags: featuredProjects.map((p) => p.title),
         }}
       />
 
       {featuredProjects.map((p, i) => {
-        if (!focus || t < (i + 0.2) / featuredProjects.length) return null
-        const ang = (i / featuredProjects.length) * Math.PI * 1.2 - 0.4
+        if (!focus || t < (i + 0.25) / featuredProjects.length) return null
+        const x = -3 + i * 1.15
         return (
           <HotOrb
             key={p.id}
-            position={[Math.cos(ang) * 3.2, -0.6 + (i % 3) * 0.7, 2.3]}
+            position={[x, -0.9 + (i % 2) * 0.35, 2.1]}
             color="#F0E6C8"
-            scale={0.32}
+            scale={0.3}
             onSelect={onSelect}
             detail={{
               kind: 'project',

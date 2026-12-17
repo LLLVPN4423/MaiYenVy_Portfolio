@@ -15,13 +15,19 @@ const KingdomExperience = lazy(() => import('./world/KingdomExperience'))
 
 const VIEW_KEY = 'portfolio-view-mode-v2'
 
+let webglSupport = null
+/** Probed once per page: every probe context counts against the browser's live-context limit. */
 function detectWebGL() {
+  if (webglSupport !== null) return webglSupport
   try {
     const c = document.createElement('canvas')
-    return !!(c.getContext('webgl') || c.getContext('experimental-webgl'))
+    const g = c.getContext('webgl') || c.getContext('experimental-webgl')
+    webglSupport = !!g
+    g?.getExtension('WEBGL_lose_context')?.loseContext()
   } catch {
-    return false
+    webglSupport = false
   }
+  return webglSupport
 }
 
 function LoadingFallback() {
@@ -111,10 +117,10 @@ function App() {
   const [mode, setMode] = useState(() => {
     if (typeof window === 'undefined') return 'classic'
     if (prefersReduced || !webglOk) return 'classic'
-    // Prefer kingdom whenever WebGL works — stale "classic" in localStorage
-    // made the immersive world look "broken" / unreachable on refresh.
+    // The interactive film is the primary site; "classic" only sticks for the current
+    // tab session, so every new visit opens the film again.
     try {
-      const saved = localStorage.getItem(VIEW_KEY)
+      const saved = sessionStorage.getItem(VIEW_KEY)
       if (saved === 'classic') return 'classic'
     } catch {}
     return 'kingdom'
@@ -122,7 +128,8 @@ function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem(VIEW_KEY, mode)
+      sessionStorage.setItem(VIEW_KEY, mode)
+      localStorage.removeItem(VIEW_KEY)
     } catch {}
   }, [mode])
 

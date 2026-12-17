@@ -1,34 +1,79 @@
 import React, { Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { Canvas, useLoader, useThree } from '@react-three/fiber'
-import { TextureLoader, SRGBColorSpace } from 'three'
+import { SRGBColorSpace } from 'three'
 import { AnimatePresence, motion } from 'framer-motion'
 import { BookOpen, Sparkles, AlertTriangle } from 'lucide-react'
 import CameraPath from './CameraPath'
-import KingdomWorld from './KingdomWorld'
+import KingdomWorld, { mountKey } from './KingdomWorld'
+import { LITE } from './film/tier'
 import InWorldDetail from './InWorldDetail'
-import { actFor } from './path'
+import { actFor, ACTS } from './path'
 import { profile } from '../content/portfolio'
+import {
+  OPENING_PRELOAD,
+  SHOTS,
+  SHOT_ORDER,
+  sampleShotCamera,
+  FILM_FOV,
+  POD_T,
+  PROJECT_T,
+  shotLocal,
+  shotProgress,
+} from './film/shots'
+import { filmClock } from './film/filmClock'
+import { FilmLoader } from './film/stage'
+import { aboutDetail } from './film/scenes'
+import { AboutPanel, ContactPanel, ExperiencePanel, ProjectsPanel, SkillsPanel } from './film/ChapterPanels'
+import { experiences, featuredProjects } from '../content/portfolio'
 
 const MODE_KEY = 'enchanted-kingdom-mode-v1'
 const SCROLL_VH = 900
 const WHEEL_SCALE = 1 / 4200
-const B = `${import.meta.env.BASE_URL}fairytale/handcrafted`
 /** Boot-critical only — other act layers Suspense-load on approach (GPU budget). */
-const HANDCRAFTED = [
-  `${B}/fairy-body.svg`,
-  `${B}/fairy-wing.svg`,
-  `${B}/opening/sky-moon.svg`,
-  `${B}/opening/castle-mid.svg`,
-  `${B}/opening/gate-fg.svg`,
-]
+const HANDCRAFTED = OPENING_PRELOAD
+const START_CAM = sampleShotCamera(SHOTS.opening, 0).position
+/** Chapter boundaries where the camera cuts between separate film sets. */
+const CUTS = SHOT_ORDER.slice(0, -1).map((id) => SHOTS[id].band[1])
 
+function nearestIndex(stops, t) {
+  let best = 0
+  stops.forEach((s, i) => {
+    if (Math.abs(s - t) < Math.abs(stops[best] - t)) best = i
+  })
+  return best
+}
+
+/** Dark dip-to-black over hard camera cuts, driven by the smoothed film clock. */
+function FilmVeil() {
+  const el = useRef(null)
+  useEffect(() => {
+    let raf = 0
+    const tick = () => {
+      const s = filmClock.smooth
+      let o = 0
+      for (const c of CUTS) o = Math.max(o, 1 - Math.abs(s - c) / 0.016)
+      if (el.current) el.current.style.opacity = String(Math.max(0, Math.min(1, o)) ** 0.7)
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [])
+  return <div ref={el} className="pointer-events-none absolute inset-0 z-[16] bg-[#05070F]" style={{ opacity: 0 }} aria-hidden />
+}
+
+let webglSupport = null
+/** Probed once per page: every probe context counts against the browser's live-context limit. */
 function detectWebGL() {
+  if (webglSupport !== null) return webglSupport
   try {
     const c = document.createElement('canvas')
-    return !!(c.getContext('webgl') || c.getContext('experimental-webgl'))
+    const g = c.getContext('webgl') || c.getContext('experimental-webgl')
+    webglSupport = !!g
+    g?.getExtension('WEBGL_lose_context')?.loseContext()
   } catch {
-    return false
+    webglSupport = false
   }
+  return webglSupport
 }
 
 function BootVeil({ onEnter, ready }) {
@@ -68,9 +113,9 @@ function BootVeil({ onEnter, ready }) {
           transition={{ delay: 0.7 }}
           className="font-display max-w-lg mb-10 leading-relaxed text-[14px] sm:text-[15px] text-night/70"
         >
-          Lâu đài mở màn → vườn About với thú rừng → chú lùn mang khung kỹ năng → cây đậu thần
-          (kinh nghiệm) → tháp tóc mây (dự án) → gom vào lá thư & hòm liên hệ. Mọi thông tin lấy từ
-          portfolio gốc.
+          Lâu đài mở màn → rừng Bạch Tuyết (About) → vương quốc thú (kỹ năng) → cây đậu thần
+          (kinh nghiệm) → xe bí ngô nửa đêm (dự án) → hòm thư phép (liên hệ). Nội dung từ hồ sơ gốc —
+          không mock.
         </motion.p>
         <motion.button
           type="button"
@@ -88,8 +133,8 @@ function BootVeil({ onEnter, ready }) {
   )
 }
 
-function LoadBridge({ onReady, onError }) {
-  const textures = useLoader(TextureLoader, HANDCRAFTED)
+function LoadBridge({ onReady, onError, onRestored }) {
+  const textures = useLoader(FilmLoader, HANDCRAFTED)
   const { gl } = useThree()
 
   useEffect(() => {
@@ -105,9 +150,14 @@ function LoadBridge({ onReady, onError }) {
       e.preventDefault()
       onError?.(['WebGL context lost'])
     }
+    const onCtxRestored = () => onRestored?.()
     gl.domElement.addEventListener('webglcontextlost', onCtxLost)
-    return () => gl.domElement.removeEventListener('webglcontextlost', onCtxLost)
-  }, [gl, onError])
+    gl.domElement.addEventListener('webglcontextrestored', onCtxRestored)
+    return () => {
+      gl.domElement.removeEventListener('webglcontextlost', onCtxLost)
+      gl.domElement.removeEventListener('webglcontextrestored', onCtxRestored)
+    }
+  }, [gl, onError, onRestored])
 
   return null
 }
@@ -117,7 +167,7 @@ function LoadBridge({ onReady, onError }) {
  * Wheel/touch/keys steer camera; discoveries open a thin HUD.
  */
 export default function KingdomExperience({ onRequestClassic }) {
-  const webglOk = useRef(detectWebGL()).current
+  const [webglOk] = useState(detectWebGL)
   const reduced =
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -130,6 +180,7 @@ export default function KingdomExperience({ onRequestClassic }) {
   const touchY = useRef(null)
   const rafHud = useRef(0)
   const [detail, setDetail] = useState(null)
+  const [skillIndex, setSkillIndex] = useState(0)
 
   const setProgressBoth = useCallback((p) => {
     const next = Math.min(1, Math.max(0, p))
@@ -211,7 +262,29 @@ export default function KingdomExperience({ onRequestClassic }) {
   }, [assetsReady])
 
   const chapter = actFor(progress)
-  const openingTitle = entered && progress < 0.14
+  const openingTitle = entered && progress < 0.1
+  const creditsOpacity = Math.max(0, 1 - progress / 0.08)
+  const expT = shotLocal(SHOTS.experience, progress)
+  const expIndex = nearestIndex(POD_T, expT)
+  const projStops = featuredProjects.map((_, i) => PROJECT_T(i, featuredProjects.length))
+  const projIndex = nearestIndex(projStops, shotLocal(SHOTS.portfolio, progress))
+  const goExperience = useCallback(
+    (i) => setProgressBoth(shotProgress(SHOTS.experience, POD_T[Math.max(0, Math.min(experiences.length - 1, i))])),
+    [setProgressBoth]
+  )
+  const goProject = (i) =>
+    setProgressBoth(shotProgress(SHOTS.portfolio, projStops[Math.max(0, Math.min(featuredProjects.length - 1, i))]))
+  const onPick = useCallback(
+    (chapterId, i) => {
+      if (chapterId === 'skills') setSkillIndex(i)
+      if (chapterId === 'experience') goExperience(i)
+    },
+    [goExperience]
+  )
+  const onLoadError = useCallback((errs) => setLoadError(String(errs?.[0] || 'Load failed')), [])
+  const onRestored = useCallback(() => setLoadError(null), [])
+  const onAssetsReady = useCallback(() => setAssetsReady(true), [])
+  const mount = mountKey(progress)
 
   if (!webglOk) return null
 
@@ -221,16 +294,16 @@ export default function KingdomExperience({ onRequestClassic }) {
 
       <div className="fixed inset-0 z-10">
         <Canvas
-          dpr={[1, 1.25]}
+          dpr={LITE ? 1 : [1, 1.25]}
           gl={{
             antialias: false,
-            powerPreference: 'high-performance',
+            powerPreference: LITE ? 'default' : 'high-performance',
             alpha: false,
             premultipliedAlpha: false,
-            stencil: true,
+            stencil: false,
             depth: true,
           }}
-          camera={{ position: [0, 1.2, 11], fov: 42, near: 0.1, far: 220 }}
+          camera={{ position: START_CAM, fov: FILM_FOV, near: 0.1, far: 220 }}
           onCreated={({ gl }) => {
             gl.setClearColor('#0A1024', 1)
             gl.toneMappingExposure = 1.05
@@ -239,11 +312,8 @@ export default function KingdomExperience({ onRequestClassic }) {
         >
           <Suspense fallback={null}>
             <CameraPath progressRef={progressRef} reduced={reduced} />
-            <KingdomWorld progress={progress} onSelectDetail={setDetail} />
-            <LoadBridge
-              onReady={() => setAssetsReady(true)}
-              onError={(errs) => setLoadError(String(errs?.[0] || 'Load failed'))}
-            />
+            <KingdomWorld mount={mount} onSelectDetail={setDetail} skillIndex={skillIndex} onPick={onPick} />
+            <LoadBridge onReady={onAssetsReady} onError={onLoadError} onRestored={onRestored} />
           </Suspense>
         </Canvas>
 
@@ -263,7 +333,7 @@ export default function KingdomExperience({ onRequestClassic }) {
 
         {loadError && (
           <div className="absolute inset-x-0 bottom-24 z-40 flex justify-center px-4">
-            <div className="flex items-center gap-2 rounded-full border border-rose-300/40 bg-[#0E101C]/9 px-4 py-2 text-xs text-rose-200">
+            <div className="flex items-center gap-2 rounded-full border border-rose-300/40 bg-[#0E101C]/90 px-4 py-2 text-xs text-rose-200">
               <AlertTriangle size={14} />
               WebGL gặp sự cố — tải lại trang hoặc dùng cổ điển.
               <button type="button" className="underline ml-1" onClick={onRequestClassic}>
@@ -273,23 +343,45 @@ export default function KingdomExperience({ onRequestClassic }) {
           </div>
         )}
 
+        {entered && <FilmVeil />}
+
         {openingTitle && (
-          <div className="pointer-events-none absolute inset-x-0 top-[16%] z-20 flex justify-center">
-            <div className="text-center px-6">
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-[9%] sm:bottom-[8%] z-20 flex justify-center"
+            style={{ opacity: creditsOpacity }}
+          >
+            <div className="text-center px-6 [text-shadow:0_2px_18px_rgba(4,6,16,0.85)]">
               <motion.p
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 0.95, y: 0 }}
-                className="font-script text-4xl sm:text-6xl text-champagne drop-shadow-lg"
+                initial={{ opacity: 0, letterSpacing: '0.6em' }}
+                animate={{ opacity: 0.75, letterSpacing: '0.42em' }}
+                transition={{ duration: 1.6 }}
+                className="font-sans uppercase text-[10px] sm:text-[11px] text-champagne/80"
+              >
+                Một bộ phim cổ tích về
+              </motion.p>
+              <motion.p
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 1.4, delay: 0.4 }}
+                className="mt-3 font-script text-5xl sm:text-7xl text-champagne"
               >
                 {profile.name}
               </motion.p>
               <motion.p
                 initial={{ opacity: 0 }}
-                animate={{ opacity: 0.7 }}
-                transition={{ delay: 0.35 }}
-                className="mt-2 font-display text-champagne/65 tracking-[0.22em] uppercase text-[10px] sm:text-xs"
+                animate={{ opacity: 0.85 }}
+                transition={{ duration: 1.2, delay: 1.1 }}
+                className="mt-3 font-display text-[13px] sm:text-[15px] text-champagne/85 tracking-[0.16em] uppercase"
               >
-                Enchanted Princess Kingdom
+                {profile.role}
+              </motion.p>
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 0.6 }}
+                transition={{ duration: 1.2, delay: 2.2 }}
+                className="mt-6 font-sans text-[10px] tracking-[0.3em] uppercase text-champagne/70"
+              >
+                Cuộn để bắt đầu
               </motion.p>
             </div>
           </div>
@@ -307,25 +399,77 @@ export default function KingdomExperience({ onRequestClassic }) {
               <button
                 type="button"
                 onClick={onRequestClassic}
-                className="inline-flex items-center gap-2 px-3 py-2 rounded-full border border-champagne/30 bg-[#0E101C]/8 text-night/75 text-xs tracking-[0.12em] uppercase hover:text-champagne"
+                className="inline-flex items-center gap-2 px-3 py-2 rounded-full border border-champagne/30 bg-[#0E101C]/80 text-night/90 text-xs tracking-[0.12em] uppercase hover:text-champagne"
               >
                 <BookOpen size={14} /> Cổ điển
               </button>
             </header>
 
+            <nav
+              className="pointer-events-auto absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 flex flex-col gap-3"
+              aria-label="Chương phim"
+            >
+              {ACTS.map((a) => (
+                <button
+                  key={a.id}
+                  type="button"
+                  onClick={() => setProgressBoth(a.at + 0.012)}
+                  title={a.label}
+                  aria-label={a.label}
+                  aria-current={chapter.id === a.id ? 'step' : undefined}
+                  className="group flex items-center justify-end gap-2"
+                >
+                  <span className="hidden sm:inline text-[10px] tracking-[0.18em] uppercase text-champagne/0 group-hover:text-champagne/80 transition-colors">
+                    {a.label}
+                  </span>
+                  <span
+                    className={`block rounded-full transition-all ${
+                      chapter.id === a.id ? 'w-2.5 h-2.5 bg-champagne' : 'w-1.5 h-1.5 bg-champagne/40'
+                    }`}
+                  />
+                </button>
+              ))}
+            </nav>
+
             <div className="pointer-events-none flex flex-col sm:flex-row items-stretch sm:items-end justify-between gap-3">
-              <motion.div
-                key={chapter.id}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="inline-flex flex-col gap-1 max-w-md px-4 py-2.5 rounded-full border border-champagne/30 bg-[#0E101C]/82 backdrop-blur-sm"
-              >
-                <span className="font-display text-sm text-champagne">{chapter.label}</span>
-                <span className="inline-flex items-center gap-1.5 text-[11px] text-night/60">
-                  <Sparkles size={12} className="text-champagne/70" />
-                  {chapter.hint}
-                </span>
-              </motion.div>
+              {!openingTitle ? (
+                <motion.div
+                  key={chapter.id}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="pointer-events-auto max-w-md sm:max-w-lg max-h-[46vh] overflow-y-auto px-5 py-4 rounded-softer border border-champagne/35 bg-[#0B0E1A]/95 shadow-[0_12px_40px_rgba(0,0,0,0.55)]"
+                >
+                  <p className="font-sans text-[12px] tracking-[0.22em] uppercase text-champagne/85 mb-1.5">
+                    {chapter.label}
+                  </p>
+                  {chapter.id === 'woodland' ? (
+                    <AboutPanel onMore={() => setDetail(aboutDetail())} />
+                  ) : chapter.id === 'skills' ? (
+                    <SkillsPanel selected={skillIndex} onSelect={setSkillIndex} />
+                  ) : chapter.id === 'experience' ? (
+                    <ExperiencePanel index={expIndex} onGo={goExperience} onMore={setDetail} />
+                  ) : chapter.id === 'portfolio' ? (
+                    <ProjectsPanel index={projIndex} onGo={goProject} onMore={setDetail} />
+                  ) : chapter.id === 'contact' ? (
+                    <ContactPanel ending={progress > 0.97} />
+                  ) : (
+                    <>
+                      <p className="font-display text-lg sm:text-xl text-champagne leading-snug">
+                        {chapter.title || chapter.hint}
+                      </p>
+                      {chapter.intro && (
+                        <p className="mt-1.5 text-[13px] leading-relaxed text-night/70">{chapter.intro}</p>
+                      )}
+                      <p className="mt-2 inline-flex items-center gap-1.5 text-[11px] text-champagne/60">
+                        <Sparkles size={12} />
+                        {chapter.hint}
+                      </p>
+                    </>
+                  )}
+                </motion.div>
+              ) : (
+                <span />
+              )}
 
               <div className="self-end w-28 h-1 rounded-full bg-champagne/15 overflow-hidden">
                 <div

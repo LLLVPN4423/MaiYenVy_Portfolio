@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 120 80">
+<defs></defs>
+
+<path d="M10 64 C20 30 60 6 110 10 C96 30 70 54 10 64Z" fill="#5A92D8"/>
+<path d="M10 64 C40 40 70 26 104 16 M16 62 C46 50 70 42 92 34" stroke="#BFE0FF" stroke-width="2" fill="none" opacity="0.7"/>
+</svg>

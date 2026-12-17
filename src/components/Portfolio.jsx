@@ -168,27 +168,7 @@ const Portfolio = () => {
       type: 'text',
     },
 
-    // Content Creator (mockup — chưa có sản phẩm thực tế)
-    {
-      id: 2,
-      category: 'creator',
-      title: 'Chiến dịch TikTok',
-      description: 'Campaign TikTok đạt 1M views với hashtag viral',
-      thumbnail: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&h=600&fit=crop',
-      type: 'social',
-      mock: true,
-    },
-    {
-      id: 3,
-      category: 'creator',
-      title: 'Instagram Reels',
-      description: 'Series Reels về lifestyle với engagement rate 8%',
-      thumbnail: 'https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=800&h=600&fit=crop',
-      type: 'social',
-      mock: true,
-    },
-
-    // Media & Chụp ảnh - Tất cả ảnh
+    // Media & Chụp ảnh — verified only (TikTok/IG mock metrics removed from public)
     ...koreanFestivalProjects,
     ...volunteerProjects,
     ...btsProjects,
@@ -213,25 +193,6 @@ const Portfolio = () => {
       videoUrl: '/videos/LAMKICH_TAP CUOI_0406.mov',
     },
 
-    // Thiết kế (mockup — chưa có sản phẩm thực tế)
-    {
-      id: 9,
-      category: 'design',
-      title: 'Poster Sự kiện',
-      description: 'Thiết kế poster cho festival âm nhạc',
-      thumbnail: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=600&fit=crop',
-      type: 'design',
-      mock: true,
-    },
-    {
-      id: 10,
-      category: 'design',
-      title: 'Brand Identity',
-      description: 'Bộ nhận diện thương hiệu cho startup',
-      thumbnail: 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=800&h=600&fit=crop',
-      type: 'design',
-      mock: true,
-    },
   ]
 
   // Lọc dự án theo danh mục

@@ -134,13 +134,13 @@ export function TwinkleStar({ position, phase = 0 }) {
   useFrame(({ clock }) => {
     if (!ref.current) return
     const s = 0.55 + Math.sin(clock.elapsedTime * 2.4 + phase) * 0.45
-    ref.current.scale.setScalar(0.08 + s * 0.06)
+    ref.current.scale.setScalar(0.12 + s * 0.1)
     ref.current.material.opacity = 0.35 + s * 0.55
   })
   return (
     <mesh ref={ref} position={position}>
-      <sphereGeometry args={[1, 6, 6]} />
-      <meshBasicMaterial color="#F8F0D8" transparent opacity={0.8} depthWrite={false} />
+      <planeGeometry args={[0.22, 0.22]} />
+      <meshBasicMaterial color="#F8F0D8" transparent opacity={0.8} depthWrite={false} toneMapped={false} />
     </mesh>
   )
 }
@@ -296,22 +296,31 @@ export function Dwarf({
 
 export function SmokePuff({ position = [0, 1, 0] }) {
   const group = useRef()
+  const map = useMemo(() => cloudTex(), [])
   useFrame(({ clock }) => {
     if (!group.current) return
     group.current.children.forEach((c, i) => {
       const age = (clock.elapsedTime * 0.35 + i * 0.4) % 2.4
       c.position.y = position[1] + age * 1.2
       c.position.x = position[0] + Math.sin(age * 2 + i) * 0.15
-      c.scale.setScalar(0.15 + age * 0.2)
-      c.material.opacity = Math.max(0, 0.35 - age * 0.14)
+      c.scale.setScalar(0.35 + age * 0.35)
+      c.material.opacity = Math.max(0, 0.4 - age * 0.16)
     })
   })
   return (
     <group ref={group}>
       {[0, 1, 2, 3].map((i) => (
         <mesh key={i} position={position}>
-          <sphereGeometry args={[1, 8, 8]} />
-          <meshBasicMaterial color="#C8D0E0" transparent opacity={0.25} depthWrite={false} />
+          <planeGeometry args={[0.7, 0.45]} />
+          <meshBasicMaterial
+            map={map}
+            color="#D8E0EC"
+            transparent
+            opacity={0.3}
+            depthWrite={false}
+            toneMapped={false}
+            side={DoubleSide}
+          />
         </mesh>
       ))}
     </group>
@@ -415,11 +424,28 @@ export function CarriageRig({
         <meshBasicMaterial map={wheel} transparent depthWrite={false} toneMapped={false} side={DoubleSide} />
       </mesh>
       <mesh ref={lantern} position={[0.15, 1.05, 0.2]}>
-        <sphereGeometry args={[0.08, 8, 8]} />
-        <meshBasicMaterial color="#FFE9B0" />
-        <pointLight intensity={0.5} distance={3} color="#FFE9B0" />
+        <planeGeometry args={[0.16, 0.22]} />
+        <meshBasicMaterial color="#FFE9B0" transparent opacity={0.95} depthWrite={false} toneMapped={false} />
+        <pointLight intensity={0.45} distance={2.8} color="#FFE9B0" />
       </mesh>
     </group>
+  )
+}
+
+/** Acts alias — midnight Cinderella coach (2.5D sprites, not low-poly sphere carriage). */
+export function PumpkinCarriage({
+  position = [-1.2, -1.55, 1.6],
+  localProgress = 0,
+  onSelect,
+  detail,
+}) {
+  return (
+    <CarriageRig
+      basePosition={position}
+      localProgress={localProgress}
+      onSelect={onSelect}
+      detail={detail}
+    />
   )
 }
 

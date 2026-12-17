@@ -16,9 +16,16 @@ export function LayerPlane({
 }) {
   const map = useLoader(TextureLoader, url)
   useMemo(() => {
-    if (map) {
-      map.colorSpace = SRGBColorSpace
-      map.anisotropy = 2
+    if (!map) return
+    map.colorSpace = SRGBColorSpace
+    map.anisotropy = 2
+    map.needsUpdate = true
+    // SVG-as-texture can report 0×0 until attributes exist; force refresh after decode.
+    const img = map.image
+    if (img && (!img.width || !img.height) && typeof img.decode === 'function') {
+      img.decode?.().then(() => {
+        map.needsUpdate = true
+      }).catch(() => {})
     }
   }, [map])
   return (
@@ -159,53 +166,55 @@ export function StoryStage({
 
   return (
     <group position={worldPosition}>
-      <mesh position={[0, 4, -10]} scale={[1, 1, 1]}>
-        <planeGeometry args={[36, 20]} />
-        <meshBasicMaterial map={skyMap} transparent opacity={opacity} toneMapped={false} />
+      {/* Illustrated sky only — no visible ground plane / game floor grid */}
+      <mesh position={[0, 3.2, -12]} renderOrder={-2}>
+        <planeGeometry args={[40, 24]} />
+        <meshBasicMaterial map={skyMap} transparent opacity={opacity} toneMapped={false} depthWrite={false} />
       </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -2.6, 0]}>
-        <planeGeometry args={[28, 22]} />
-        <meshBasicMaterial map={groundMap} transparent opacity={opacity * 0.95} toneMapped={false} />
+      {/* Soft atmospheric ground wash (vertical gradient strip, not a 3D floor) */}
+      <mesh position={[0, -2.1, -1]} renderOrder={-1}>
+        <planeGeometry args={[22, 5]} />
+        <meshBasicMaterial map={groundMap} transparent opacity={opacity * 0.55} toneMapped={false} depthWrite={false} />
       </mesh>
       {focus && (
-        <pointLight position={[0, 3.5, 2]} intensity={0.55} color={particleLight} distance={20} />
+        <pointLight position={[0, 3.2, 2]} intensity={0.4} color={particleLight} distance={18} />
       )}
       <group visible={opacity > 0.15}>{children}</group>
     </group>
   )
 }
 
-/** Stylized royal castle — layered handcrafted SVG planes (2.5D). */
+/** Stylized royal castle — layered handcrafted SVG planes (2.5D film plate). */
 export function RoyalCastle({ reveal = 1, gateOpen = 0 }) {
-  const s = 0.4 + reveal * 0.75
+  const s = 0.82 + reveal * 0.28
   return (
-    <ParallaxGroup intensity={0.1}>
-      <group position={[0, -0.2, -2]} scale={[s, s, 1]}>
+    <ParallaxGroup intensity={0.08}>
+      <group position={[0, 0.15, -1.2]} scale={[s, s, 1]}>
         <LayerPlane
           url={`${BASE}opening/sky-moon.svg`}
-          position={[0, 3.2, -2.5]}
-          size={[14, 9]}
-          opacity={0.55 + reveal * 0.45}
+          position={[0, 2.6, -3.2]}
+          size={[18, 11]}
+          opacity={0.7 + reveal * 0.3}
           renderOrder={0}
         />
         <LayerPlane
           url={`${BASE}opening/castle-mid.svg`}
-          position={[0, 2.0, 0]}
-          size={[10, 10]}
-          opacity={0.35 + reveal * 0.65}
+          position={[0, 1.15, 0]}
+          size={[13.5, 10]}
+          opacity={0.72 + reveal * 0.28}
           renderOrder={1}
         />
         <LayerPlane
           url={`${BASE}opening/gate-fg.svg`}
-          position={[0, 0.6, 1.6]}
-          size={[5.5, 5.5]}
-          scale={[1, 0.55 + gateOpen * 0.55, 1]}
-          opacity={0.4 + gateOpen * 0.55}
+          position={[0, 0.35, 2.1]}
+          size={[6.2, 6.2]}
+          scale={[1, 0.5 + gateOpen * 0.55, 1]}
+          opacity={0.55 + gateOpen * 0.45}
           renderOrder={2}
         />
-        <mesh position={[0, -0.2, 1.9]} scale={[1, 0.35 + gateOpen * 0.75, 1]}>
-          <planeGeometry args={[1.5, 2.4]} />
-          <meshBasicMaterial color="#FFE9B0" transparent opacity={0.12 + gateOpen * 0.4} depthWrite={false} />
+        <mesh position={[0, -0.35, 2.35]} scale={[1, 0.3 + gateOpen * 0.8, 1]}>
+          <planeGeometry args={[1.7, 2.6]} />
+          <meshBasicMaterial color="#FFE9B0" transparent opacity={0.1 + gateOpen * 0.45} depthWrite={false} />
         </mesh>
       </group>
     </ParallaxGroup>
@@ -286,18 +295,15 @@ export function ContactPropLayers() {
 }
 
 /** Storybook pedestal / projection dais (Sleeping Beauty garden staging). */
+/** Storybook mount — flat illustrated wash (no cylinder pedestal / game plinth). */
 export function StoryPedestal({ children }) {
   return (
-    <group position={[0, -1.8, 1.5]}>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]}>
-        <cylinderGeometry args={[1.6, 1.9, 0.25, 24]} />
-        <meshBasicMaterial color="#3A3050" toneMapped={false} />
+    <group position={[0, -0.35, 1.5]}>
+      <mesh position={[0, -0.85, -0.05]}>
+        <planeGeometry args={[3.2, 1.1]} />
+        <meshBasicMaterial color="#1A2438" transparent opacity={0.45} depthWrite={false} toneMapped={false} />
       </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.08, 0]}>
-        <cylinderGeometry args={[1.35, 1.35, 0.08, 24]} />
-        <meshBasicMaterial color="#E8D4A8" toneMapped={false} transparent opacity={0.35} />
-      </mesh>
-      <group position={[0, 1.1, 0]}>{children}</group>
+      <group position={[0, 0.15, 0.05]}>{children}</group>
     </group>
   )
 }

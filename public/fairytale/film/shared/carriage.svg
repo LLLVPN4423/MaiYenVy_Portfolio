@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="320" viewBox="0 0 420 320">
+<defs><radialGradient id="pump" cx="0.4" cy="0.4" r="0.65"><stop offset="0" stop-color="#FFC27A" stop-opacity="1"/><stop offset="0.55" stop-color="#F08A3A" stop-opacity="1"/><stop offset="1" stop-color="#B4521E" stop-opacity="1"/></radialGradient><radialGradient id="win" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFF4C8" stop-opacity="1"/><stop offset="1" stop-color="#FFB860" stop-opacity="1"/></radialGradient></defs>
+
+<path d="M90 262 L330 262" stroke="#C89A3A" stroke-width="10" stroke-linecap="round"/>
+<path d="M60 250 C40 240 30 222 40 206 M360 250 C384 240 394 222 382 204" stroke="#E8C060" stroke-width="7" fill="none" stroke-linecap="round"/>
+<ellipse cx="210" cy="150" rx="158" ry="118" fill="url(#pump)"/>
+<path d="M171.5 40 C94.5 80 88.99999999999999 220 166 256" stroke="#C0602A" stroke-width="4" fill="none" opacity="0.6"/><path d="M189 40 C147 80 144 220 186 256" stroke="#C0602A" stroke-width="4" fill="none" opacity="0.6"/><path d="M210 40 C210 80 210 220 210 256" stroke="#C0602A" stroke-width="4" fill="none" opacity="0.6"/><path d="M231 40 C273 80 276 220 234 256" stroke="#C0602A" stroke-width="4" fill="none" opacity="0.6"/><path d="M248.5 40 C325.5 80 331 220 254 256" stroke="#C0602A" stroke-width="4" fill="none" opacity="0.6"/>
+<path d="M120 230 C160 250 260 250 300 230" stroke="#E8C060" stroke-width="6" fill="none"/>
+<path d="M164 196 V118 C164 86 256 86 256 118 V196Z" fill="#7A3A1E"/>
+<path d="M174 186 V120 C174 96 246 96 246 120 V186Z" fill="url(#win)"/>
+<path d="M210 96 V186 M174 140 H246" stroke="#B07A2A" stroke-width="5"/>
+<path d="M156 118 C156 80 264 80 264 118" stroke="#E8C060" stroke-width="7" fill="none"/>
+<path d="M190 36 L198 10 L210 28 L222 10 L230 36Z" fill="#F2C96A"/><circle cx="210" cy="30" r="5" fill="#F7A8C8"/>
+<path d="M184 40 C200 30 220 30 236 40" stroke="#E8C060" stroke-width="6" fill="none"/>
+<path d="M70 120 C90 70 150 46 200 44" stroke="#FFE0B0" stroke-width="5" fill="none" opacity="0.7" stroke-linecap="round"/>
+</svg>

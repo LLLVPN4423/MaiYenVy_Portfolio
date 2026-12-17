@@ -4,7 +4,7 @@
 >
 > Detailed audit evidence lives in `docs/project-intelligence/` (14 documents). This file summarizes verified state and tracks change history — it intentionally does not duplicate those docs.
 >
-> **Last verified:** 2026-12-13 · **Last context update:** 2026-12-13 (CHANGE-035 cinematic 2.5D upgrade phases 0–7 — branch `dev/enchanted-kingdom`, not pushed)
+> **Last verified:** 2026-12-13 · **Last context update:** 2026-12-13 (CHANGE-036 cinematic film overhaul vertical slice — branch `dev/cinematic-film`, not pushed)
 
 ---
 
@@ -20,7 +20,7 @@
 | Repository structure | Flat Vite project: `index.html`, `src/` (components + `world/` + `content/`), `public/` (media), configs at root, `docs/` |
 | Production URL | `https://LLLVPN4423.github.io/MaiYenVy_Portfolio/` |
 | Deployment platform | GitHub Pages via `.github/workflows/deploy.yml` |
-| Development stage | Living 2.5D cinematic kingdom on `dev/enchanted-kingdom` (CHANGE-031); production `main` remains classic Midnight Royal |
+| Development stage | Cinematic film overhaul on `dev/cinematic-film` (CHANGE-036 vertical slice); production `main` remains classic Midnight Royal |
 
 ## B. SYSTEM ARCHITECTURE
 
@@ -66,6 +66,7 @@ graph TD
 | Mythos NEXUS kingdom | COMPLETE (local branch) | Continuous world + wheel camera path + in-world HUD; princess identity | 2026-12-12 |
 | 2.5D illustrated plates | COMPLETE (local branch) | Fairytale JPG plates as atmosphere behind life layers | 2026-12-12 |
 | Living act animation layers | COMPLETE (local branch) | `src/world/life/` actors + procedural beanstalk; portfolio wired into picks | 2026-12-12 |
+| Cinematic film (6 chapters) | COMPLETE (local branch, uncommitted) | `src/world/film/` paper-theatre shots + DOM chapter panels; desktop + mobile headless QA clean (CHANGE-038) | 2026-12-17 |
 | 2.5D scroll vignettes | REMOVED | Wrong DirectionStage-style approach deleted (`src/depth/`) | 2026-12-12 |
 | Orbit + ContentChamber | SUPERSEDED | Legacy files remain unused on disk | 2026-12-12 |
 | Social links | NOT IMPLEMENTED | Placeholder `yourprofile` links REMOVED (were fake); re-add only with real URLs | 2026-11-05 |
@@ -77,16 +78,16 @@ graph TD
 
 ## D. CURRENT PROJECT STATE
 
-- **Git branch:** `dev/enchanted-kingdom` (local; production remains `origin/main`)
-- **HEAD commit:** same as origin/main until first kingdom commit is approved
-- **Working tree:** uncommitted CHANGE-032 research + PoC (on CHANGE-028–031)
-- **Latest completed phase:** Tooling research + handcrafted layered fairy PoC (CHANGE-032)
-- **Implementation state:** Research docs + skill; living kingdom retained; AI plates marked TEMP in provenance
-- **Known bugs:** portfolio video modal 404 in production (TD-02); mock items badged "Minh họa" (TD-10)
-- **Outstanding issues:** replace AI plates with painted layers; OpenBone skeletal PoC pending art parts; GPU actor budget
-- **Blockers:** TD-02; owner approval for commit/push and optional OpenBone MCP Cursor config
-- **Last successful validation:** OpenBone MCP smoke test PASS; research facts checked via npm/docs. Full rebuild not re-run this change (CHANGE-031 build previously PASS).
-- **Next recommended task:** owner read research doc → compare PoC fairy → approve OpenBone + painted pipeline
+- **Git branch:** work done on `dev/cinematic-film`, fast-forwarded into `main` and pushed (CHANGE-039, owner-approved)
+- **HEAD commit:** cinematic film commit on `main` (see `git log`)
+- **Working tree:** clean except intentionally untracked local-only items (`.agents/`, `skills-lock.json`, retired `public/fairytale/act-*.jpg`, backup/media dirs)
+- **Latest completed phase:** CHANGE-038 — all six chapters as film shots with real content panels; WebGL context-loss fixes; portrait framing
+- **Implementation state:** Mythos path + film HUD; handcrafted SVG layers (TEMP); AI wallpaper plates retired; mocks removed from classic Portfolio
+- **Known bugs:** portfolio video modal 404 in production (TD-02); SVG art fidelity below film bar (see VISUAL_QA)
+- **Outstanding issues:** painted PNG layers; unique skill creatures; HotOrb reduction; mobile QA; full build validate
+- **Blockers:** owner approval before commit/push/deploy; painted art pipeline
+- **Last successful validation:** 2026-12-18 CHANGE-039 — real-GPU scroll stress 0 context losses; build exit 0. Earlier: 2026-12-17 CHANGE-038 — headless desktop + mobile QA of all six chapters clean; `npx vite build` exit 0 (3m41s, chunk-size warning only).
+- **Next recommended task:** owner scrolls the full film locally (desktop + phone) → approve commit (delete `public/fairytale/film/_preview-*.html` first) → polish horse gait / mobile Ch03 owl
 
 ## E. TECHNICAL CONVENTIONS
 
@@ -176,7 +177,7 @@ Active issues (mirrors `docs/project-intelligence/TECHNICAL_DEBT.md`; remove onl
 
 **Completed:** initial build, GitHub Pages deploy, media migration to raw-URL strategy, Experience section, full audit docs.
 
-**Current:** CHANGE-035 cinematic 2.5D upgrade implemented — await owner browser QA; no commit/push.
+**Current:** CHANGE-038 full six-chapter cinematic film on `dev/cinematic-film` — await owner QA; no commit/push.
 
 **Pending (priority order — detail in `docs/project-intelligence/ROADMAP.md`):**
 
@@ -310,6 +311,63 @@ Active issues (mirrors `docs/project-intelligence/TECHNICAL_DEBT.md`; remove onl
 - **Reason:** Owner screenshot showed solid gold→pink gradient before playback; reported long hang after video.
 - **Validation:** code inspection.
 - **Remaining issues:** post-end freeze could still occur via timer cleanup bug (fixed in CHANGE-011).
+
+### CHANGE-039 — 2026-12-18
+- **Agent/IDE:** Cursor (Auto)
+- **Task:** Owner: "WebGL still breaks when I scroll; make the info clearer; optimise — it lags, weak devices won't show anything" → then "push it alongside the original; the interactive film is primary, classic is secondary via the Cổ điển button"
+- **Type:** Bug Fix / Performance / Deploy
+- **Status:** COMPLETED — committed and pushed to `main` with owner approval (GitHub Actions deploys Pages)
+- **Root cause of scroll context loss:** `KingdomExperience` called `useRef(detectWebGL())`, which re-ran the probe on every render. Scrolling re-renders every frame, so each frame created a new WebGL context until Chrome's live-context limit evicted the film's own context. `App.jsx` had the same per-render probe. Both are now probed once per page, and the probe context is released (`WEBGL_lose_context`). Real-GPU stress (AMD Radeon iGPU, full film scrolled both ways in about 10 s): context losses went from 12 to 0.
+- **Performance:**
+  - `scripts/film-art/rasterize.mjs` (new) pre-rasterises every film SVG to WebP in two tiers: full, plus `.lite.webp` at about 55% for phones and weak devices.
+  - Layers are cropped to their visible pixels. An 8×8 occupancy grid goes to `src/world/film/bounds.json`; `ShotLayer` builds quads only over occupied cells, so empty sky and centre regions cost no fill rate. Sky layers are opaque.
+  - `FilmLoader` decodes images off the main thread (`createImageBitmap`), and uploads are queued one per frame.
+  - `src/world/film/tier.js` picks the tier (lite = coarse pointer, small screen, ≤4 GB RAM or ≤4 cores; override `?film=full|lite`). Lite uses DPR 1.
+  - `KingdomWorld` is memoised on a mount key (current shot plus the neighbour once within the last 30% / first 22%), not on scroll progress. A new shot mounts after a 140 ms dwell, so chapters flicked past are never uploaded.
+- **Readability:** chapter and detail panels dropped `backdrop-blur` (costly over a live canvas), with near-opaque backgrounds and larger, higher-contrast text. Ch05 foreground bush is hidden in portrait (`portrait: false` layer flag).
+- **Primary/secondary:** the film is the default for every new visit; choosing "Cổ điển" now persists only for the tab session (sessionStorage), not forever (localStorage).
+- **Files:** `src/App.jsx`, `src/world/{KingdomExperience,KingdomWorld,InWorldDetail}.jsx`, `src/world/film/{stage.jsx,shots.js,scenes.jsx,ChapterPanels.jsx,tier.js,bounds.json}`, `scripts/film-art/rasterize.mjs`, `public/fairytale/film/**/*.webp`, `.gitignore` (ignore generator previews only)
+- **Validation:**
+  - Headless Chrome on the real GPU, all 6 chapters desktop + mobile: 0 errors, about 120 fps at rest.
+  - Scroll stress against the production build: 0 context losses. Cold-cache p99 frame time was 67–75 ms; warm-cache p99 was 42 ms.
+  - SwiftShader mobile stress: 0 context losses.
+  - `npx vite build` exit 0 (3m28s, existing chunk-size warning only). No tests/lint exist.
+- **Remaining issues:** first-visit hitches from shader compiles and uploads; horse gait stiff; owl hidden on mobile Ch03; legacy `src/world/life/*` and `plates.jsx` no longer rendered (cleanup candidate); AI plates `public/fairytale/act-*.jpg` left untracked.
+- **Art pipeline:** `node scripts/film-art/generate.mjs && node scripts/film-art/rasterize.mjs` (needs local Chrome).
+
+### CHANGE-038 — 2026-12-17
+- **Agent/IDE:** Cursor (Auto)
+- **Task:** Owner: "homepage is OK but scrolling further is broken — continue and finish" (cinematic film, all six chapters)
+- **Type:** Feature / Bug Fix
+- **Status:** COMPLETED locally — NOT committed / pushed / deployed (owner approval required)
+- **Files created:** `scripts/film-art/{ch03,ch04,ch05,ch06}.mjs` (vector-polish generators: morning glade, beanstalk, midnight road, dawn garden); `src/world/film/ChapterPanels.jsx` (DOM panels: About, Skills, Experience stepper, Projects stepper, Contact + ending line); `public/fairytale/film/ch03…ch06/**` (generated SVG layers + sprites); `public/fairytale/film/thumbs/{,lg/}IMG_*.jpg` (480 px / 1280 px resized copies of the 5 project photos, via ffmpeg)
+- **Files modified:** `scripts/film-art/{characters,generate}.mjs` (fox, crane, owl, squirrel, carriage, wheel, horse, letter, butterfly, mail-flag sprites); `src/world/film/{shots.js,stage.jsx,actors.jsx,scenes.jsx}`; `src/world/KingdomWorld.jsx` (film shots only; current shot mounts first, neighbours after 700 ms of stability); `src/world/CameraPath.jsx` (portraitX may be a function of shot time, new portraitY); `src/world/KingdomExperience.jsx` (per-chapter panels, skill/experience/project steppers, context-restored clears the WebGL banner)
+- **Changes:** Every chapter is now a paper-theatre film shot (old acts no longer rendered; files untouched). Ch03 animals moved out from behind the panel, oak/owl hollow shifted into frame, light rays at 0.4 opacity. Ch05 carriage range narrowed so coach + horse stay in frame. Portrait framing per shot (Ch05 lens follows the coach). Project panel uses resized thumbnails instead of 2–10 MB originals (`portfolio.js` untouched — mapping in `ChapterPanels.jsx`). Skills chips scroll horizontally on mobile.
+- **Root cause of "scrolling breaks":** WebGL context loss — too many full-res textures alive at once (fixed earlier this session by the ±1 mount window, no mipmaps, dispose on unmount) plus simultaneous mounting of three sets on a fast jump and full-res photo decodes over the canvas (fixed here).
+- **Validation:** headless Chrome (SwiftShader) CDP pass at progress 0 / .2 / .38 / .55 / .7 / .84 / .97 — desktop 1440×810 and mobile 390×844: all panels show real `portfolio.js` data, 0 console errors, 0 WebGL losses. Before the thumbnail + staggered-mount fix the mobile pass lost context at Ch05. `npx vite build` exit 0 in 3m41s (only the existing >500 kB chunk warning for `KingdomExperience`). No tests/lint exist.
+- **Remaining issues:** generated preview files `public/fairytale/film/_preview-*.html` must be deleted before commit; horse leg motion is stiff; mobile Ch03 still hides the owl (top-right) and part of the fox; real-device GPU QA not done (only SwiftShader).
+- **Related roadmap tasks:** P0 owner QA of kingdom journey.
+
+### CHANGE-037 — 2026-12-17
+- **Agent/IDE:** Cursor (Auto)
+- **Task:** Owner: "still very ineffective — research thoroughly before fixing"
+- **Type:** Research / Docs
+- **Status:** COMPLETED locally — no code changed, not committed
+- **Deliverable:** `docs/research/CINEMATIC_ROOT_CAUSE_RESEARCH.md`
+- **Finding:** root cause = art supply (procedural Canvas 2D characters in `canvasArt.js` + tiny agent-written SVGs), not engine. References (KPR, The Neverlands, Hillside After Dark, Frontify×Rive) all rely on real layered illustration + long lens (~23° FOV) + sprite FX + DOM text.
+- **Blocker:** owner decision on art source and character pipeline before further visual code.
+
+### CHANGE-036 — 2026-12-13
+- **Agent/IDE:** Cursor (Composer / Auto)
+- **Task:** CINEMATIC ART DIRECTION OVERHAUL — vertical slice Ch01–02 + content audit + chapter remaps
+- **Type:** Feature / Visual / Content / Architecture
+- **Status:** COMPLETED locally on `dev/cinematic-film` — NOT committed/pushed/deployed
+- **Content:** `portfolio.js` SSoT (chrono experiences, skillCreatures, verified featuredProjects); mocks removed from Portfolio.jsx; `CONTENT_AUDIT_CINEMATIC.md` + flags for drama metrics
+- **Film system:** FOV 28 establish→dolly camera keys; chapter HUD title/intro; StoryStage without ground grid; SVG `width`/`height` for TextureLoader; flat StoryPedestal (no cylinders)
+- **Acts:** CastleAct cinematic (no orbs); WoodlandAct cottage+About storybook; SkillsAct animals↔skills; CarriageAct PumpkinCarriage (Rapunzel removed)
+- **Assets:** denser castle SVG; cottage.svg; carriage-road.svg; intrinsic sizes on all handcrafted SVGs
+- **Validation:** local Vite browser screenshots Ch01/02/05 in `docs/research/qa-cinematic/`; report `VISUAL_QA_CINEMATIC_SLICE.md`. Art fidelity still TEMP SVG — film bar not met. No commit per owner.
+- **Remaining:** painted PNGs; unique creatures; mobile QA; full build; owner approve commit
 
 ### CHANGE-035 — 2026-12-13
 - **Agent/IDE:** Cursor (Composer / Auto)
@@ -602,12 +660,13 @@ Active issues (mirrors `docs/project-intelligence/TECHNICAL_DEBT.md`; remove onl
 
 ## K. SESSION HANDOVER
 
-- **Previous agent was working on:** CHANGE-032 fairytale tooling research on `dev/enchanted-kingdom`.
-- **Completed:** Research report + provenance + project skill; OpenBone MCP smoke test; LayeredFairy SVG PoC in opening; AI plates marked TEMP.
-- **Unfinished:** owner decision; painted environment layers; OpenBone character PoC; commit/push not done.
-- **Blockers:** owner approval before commit/push; optional approve Cursor MCP for `@openbone/mcp`.
-- **Context for next agent:** Read `docs/research/FAIRYTALE_TOOLING_RESEARCH.md` first. Do not install competing skeletal stacks. Prefer OpenBone + handcrafted layers over AI JPGs.
-- **Exact recommended next action:** Review research → compare PoC fairy vs canvas fairies in opening → if approved, paint layered fairy/dwarf parts and trial `@openbone/three`.
+- **Previous agent was working on:** CHANGE-038 cinematic film (all six chapters) on `dev/cinematic-film`.
+- **Completed:** Ch01–Ch06 film shots (`src/world/film/`), generated art (`node scripts/film-art/generate.mjs`), DOM chapter panels from `src/content/portfolio.js`, WebGL context-loss fixes, portrait framing; desktop + mobile headless QA clean.
+- **Unfinished:** owner visual review; real-device GPU check; horse gait polish; commit/push not done.
+- **Blockers:** owner approval before commit/push/deploy.
+- **Context for next agent:** Art is regenerated from `scripts/film-art/*.mjs` — edit generators, not the SVGs. `GLADE`/`PODS`/`roadY` coordinates are duplicated between generators and `src/world/film/{shots.js,scenes.jsx}`; keep them in sync. Delete `public/fairytale/film/_preview-*.html` before committing.
+- **Exact recommended next action:** (CHANGE-039: committed + pushed to `main`.) Check the live site on a real phone; then polish horse gait / mobile Ch03 owl; consider deleting the legacy `src/world/life/` acts.
+- **Art pipeline:** after editing generators run `node scripts/film-art/generate.mjs && node scripts/film-art/rasterize.mjs` — the runtime loads the WebP tiers + `bounds.json`, not the SVGs.
 
 ---
 

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs><linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6F3FF" stop-opacity="0.85"/><stop offset="0.6" stop-color="#C7B8F0" stop-opacity="0.55"/><stop offset="1" stop-color="#F6C8E0" stop-opacity="0.35"/></linearGradient></defs>
+
+<path d="M8 140 C40 40 160 0 236 30 C250 80 180 128 8 140Z" fill="url(#wing)" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="2"/>
+<path d="M8 146 C60 170 150 230 210 222 C226 190 150 160 8 146Z" fill="url(#wing)" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="2"/>
+<path d="M8 140 C80 100 150 60 220 40 M8 142 C90 120 160 110 210 100 M8 148 C90 170 150 200 200 214" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.4" fill="none"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="220" viewBox="0 0 160 220">
+<defs><linearGradient id="sqt" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9A5228" stop-opacity="1"/><stop offset="1" stop-color="#E09658" stop-opacity="1"/></linearGradient></defs>
+
+<path d="M30 200 C80 212 144 172 144 110 C144 50 102 18 70 28 C48 36 48 60 66 66 C92 74 102 100 92 130 C82 160 52 172 30 182Z" fill="url(#sqt)"/>
+<path d="M120 60 C136 84 136 120 118 150 M98 40 C116 46 128 60 130 76" stroke="#F6C08A" stroke-width="3" fill="none" opacity="0.7" stroke-linecap="round"/>
+</svg>

@@ -12,15 +12,15 @@ const MOON = '#F4EAD8'
  * Landmark visuals live on illustrated plates; this layer only supports mood.
  */
 export function KingdomSky({ fireworks = false, progress = 0 }) {
-  const fogFar = 55 + progress * 40
+  const fogFar = 42 + progress * 28
   return (
     <>
-      <color attach="background" args={['#0A1024']} />
-      <fog attach="fog" args={['#0C1428', 28, fogFar + 20]} />
-      <hemisphereLight intensity={0.55} color="#D4DCFF" groundColor="#1A2030" />
-      <ambientLight intensity={0.5} />
-      <directionalLight position={[12, 22, 8]} intensity={0.85} color="#FFF2DC" />
-      <pointLight position={[0, 16, 4]} intensity={0.4} color="#FFE9B0" distance={70} />
+      <color attach="background" args={['#070B16']} />
+      {/* Soft atmospheric fog — film depth, not game fog wall */}
+      <fog attach="fog" args={['#0A1020', 18, fogFar + 12]} />
+      <hemisphereLight intensity={0.42} color="#D4DCFF" groundColor="#121820" />
+      <ambientLight intensity={0.38} />
+      <directionalLight position={[8, 18, 6]} intensity={0.55} color="#FFF2DC" />
       <Moon />
       {fireworks ? <FireworksShow /> : null}
     </>
